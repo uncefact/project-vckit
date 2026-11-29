@@ -117,9 +117,7 @@ To keep the built-in behaviour for contexts you do not hold, call `defaultDocume
 import { type DocumentLoader, Renderer, WebRenderingTemplate2022, defaultDocumentLoader } from '@uncefact/vckit-renderer';
 import untpContext from './untp-context.json';
 
-const bundledContexts = new Map<string, object>([
-  ['https://vocabulary.uncefact.org/untp/0.8.0/context/', untpContext],
-]);
+const bundledContexts = new Map<string, object>([['https://vocabulary.uncefact.org/untp/0.8.0/context/', untpContext]]);
 
 const documentLoader: DocumentLoader = async (url) => {
   const document = bundledContexts.get(url);
