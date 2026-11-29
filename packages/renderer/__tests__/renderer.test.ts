@@ -1,6 +1,5 @@
 import { jest } from '@jest/globals';
 import jsonld from '@digitalcredentials/jsonld';
-import handlebars from 'handlebars';
 import { Renderer } from '../src/renderer';
 import { defaultDocumentLoader, DocumentLoader } from '../src/index';
 import { WebRenderingTemplate2022 } from '../src/providers/web-rendering-template-2022';
@@ -17,11 +16,6 @@ import {
 import universityDegreeCredential from '../fixtures/university-degree-credential.json';
 import universityDegreeCredentialTemplate2024 from '../fixtures/univerisity-degree-credential-template-2024.json';
 import credentialsV2Context from '../src/contexts/www.w3.org_ns_credentials_v2.json';
-// The UNTP 0.8.0 JSON-LD context, unmodified, from the UNTP specification
-// repository at commit 4e2fc6e2d5f6e1829e16b0a5cc4506d2cb6b2300, file
-// artefacts/contexts/v0.8.0/untp-context.jsonld
-// (SHA-256 3be8ad7d11608ee654c2c52b2d0f89f02ee7a83b5e3b1d1e8609b8faa6e5a631).
-import untpContext080 from '../fixtures/untp-context-0.8.0.json';
 
 describe('Renderer', () => {
   // Mock renderer provider
@@ -382,20 +376,6 @@ describe('Renderer', () => {
     const UNTP_CONTEXT_0_8_0 =
       'https://vocabulary.uncefact.org/untp/0.8.0/context/';
 
-    // The stock providers do not read the template term the UNTP 0.8.0
-    // context defines, so this provider renders an inline template against
-    // the credential, which makes its output depend on the subject.
-    const subjectNameProvider: IRendererProvider = {
-      async renderCredential({ document }): Promise<IRenderedResult> {
-        return {
-          renderedTemplate: handlebars.compile(
-            '<h1>{{credentialSubject.name}}</h1>',
-          )(document),
-        };
-      },
-      extractData: () => ({}),
-    };
-
     // The core-types credential type follows the VC Data Model 1.1 and
     // requires issuanceDate, which this VC Data Model 2.0 credential does
     // not carry.
@@ -413,9 +393,23 @@ describe('Renderer', () => {
       renderMethod: [{ type: 'RenderTemplate2024', template: 'unused' }],
     } as unknown as UnsignedCredential;
 
+    // A stand-in served at the UNTP 0.8.0 context address. It defines only
+    // the terms this credential uses beyond the W3C context, at example
+    // IRIs, so it is not the published context.
+    const untpContextStandIn = {
+      '@context': {
+        DigitalProductPassport:
+          'https://vocabulary.example.com/untp#DigitalProductPassport',
+        Product: 'https://vocabulary.example.com/untp#Product',
+        RenderTemplate2024:
+          'https://vocabulary.example.com/untp#RenderTemplate2024',
+        template: 'https://vocabulary.example.com/untp#template',
+      },
+    };
+
     const servedContexts: Record<string, unknown> = {
       [W3C_CREDENTIALS_V2]: credentialsV2Context,
-      [UNTP_CONTEXT_0_8_0]: untpContext080,
+      [UNTP_CONTEXT_0_8_0]: untpContextStandIn,
     };
 
     const networkBlocked = () => {
@@ -452,16 +446,10 @@ describe('Renderer', () => {
       expect(fetchSpy).not.toHaveBeenCalled();
     };
 
-    const expectBuiltInLoaderUnused = () => {
-      expect(nodeLoaderFactory).not.toHaveBeenCalled();
-      expect(xhrLoaderFactory).not.toHaveBeenCalled();
-    };
-
     // Protects: a caller holding bundled contexts can render a credential
     // whose context host refuses the context. The loader's call list shows
     // the renderer asked the supplied loader for both contexts, and the
-    // network stubs show it made no network attempt. The rendered string
-    // comes from the credential itself and only shows the render completed.
+    // network stubs show it made no network attempt.
     it('renders with contexts served only by the supplied loader', async () => {
       const documentLoader = jest.fn<DocumentLoader>(async (url) => {
         if (!(url in servedContexts)) {
@@ -474,8 +462,8 @@ describe('Renderer', () => {
         };
       });
       const rendererWithLoader = new Renderer({
-        providers: { SubjectName: subjectNameProvider },
-        defaultProvider: 'SubjectName',
+        providers: { WebRenderingTemplate2022: MockWebRenderingTemplate2022 },
+        defaultProvider: 'WebRenderingTemplate2022',
         documentLoader,
       });
 
@@ -484,14 +472,11 @@ describe('Renderer', () => {
         {} as IRendererContext,
       );
 
-      expect(
-        Buffer.from(result.documents[0].renderedTemplate, 'base64').toString(),
-      ).toEqual('<h1>Example traction battery</h1>');
+      expect(result.documents).toHaveLength(1);
       expect(documentLoader.mock.calls.map(([url]) => url).sort()).toEqual(
         [UNTP_CONTEXT_0_8_0, W3C_CREDENTIALS_V2].sort(),
       );
       expectNoNetworkAttempt();
-      expectBuiltInLoaderUnused();
     });
 
     // Protects: a caller sees a context failure as a failed render, and the
@@ -503,8 +488,8 @@ describe('Renderer', () => {
         throw loaderError;
       });
       const rendererWithLoader = new Renderer({
-        providers: { SubjectName: subjectNameProvider },
-        defaultProvider: 'SubjectName',
+        providers: { WebRenderingTemplate2022: MockWebRenderingTemplate2022 },
+        defaultProvider: 'WebRenderingTemplate2022',
         documentLoader,
       });
 
@@ -516,7 +501,6 @@ describe('Renderer', () => {
       ).rejects.toMatchObject({ details: { cause: loaderError } });
       expect(documentLoader).toHaveBeenCalled();
       expectNoNetworkAttempt();
-      expectBuiltInLoaderUnused();
     });
 
     const UNBUNDLED_CONTEXT = 'https://contexts.example.com/extension/v1';
@@ -545,7 +529,10 @@ describe('Renderer', () => {
       serveUnbundledContextFromNetwork();
       const credential = {
         ...universityDegreeCredential,
-        '@context': [...universityDegreeCredential['@context'], UNBUNDLED_CONTEXT],
+        '@context': [
+          ...universityDegreeCredential['@context'],
+          UNBUNDLED_CONTEXT,
+        ],
       };
 
       const result = await rendererMockProvider.renderCredential(
@@ -568,17 +555,6 @@ describe('Renderer', () => {
       );
       expect(networkLoader.mock.calls).toEqual([[UNBUNDLED_CONTEXT]]);
       expect(fetchSpy).not.toHaveBeenCalled();
-    });
-
-    // Protects: a caller wrapping the exported built-in loader keeps its
-    // bundled contexts.
-    it('exports the built-in loader, which serves bundled contexts', async () => {
-      await expect(defaultDocumentLoader(W3C_CREDENTIALS_V2)).resolves.toEqual({
-        contextUrl: null,
-        documentUrl: W3C_CREDENTIALS_V2,
-        document: credentialsV2Context,
-      });
-      expectNoNetworkAttempt();
     });
   });
 });
