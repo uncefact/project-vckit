@@ -1,0 +1,3196 @@
+{
+  "@context": {
+    "untp": "https://vocabulary.uncefact.org/untp/",
+    "schema": "https://schema.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "@protected": true,
+    "@version": 1.1,
+    "type": "@type",
+    "id": "@id",
+    "issuingSoftware": {
+      "@id": "unece:issuingSoftware",
+      "@type": "@id",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "version": {
+          "@id": "schema:softwareVersion",
+          "@type": "xsd:string"
+        },
+        "vendor": {
+          "@id": "schema:publisher",
+          "@type": "@id",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            }
+          }
+        }
+      }
+    },
+    "DigitalProductPassport": {
+      "@protected": true,
+      "@id": "https://untp.unece.org/docs/specification/product-passport",
+      "@context": {
+        "@protected": true
+      }
+    },
+    "DigitalConformityCredential": {
+      "@protected": true,
+      "@id": "https://untp.unece.org/docs/specification/conformity-credential",
+      "@context": {
+        "@protected": true
+      }
+    },
+    "DigitalFacilityRecord": {
+      "@protected": true,
+      "@id": "https://untp.unece.org/docs/specification/facility-record",
+      "@context": {
+        "@protected": true
+      }
+    },
+    "DigitalIdentityAnchor": {
+      "@protected": true,
+      "@id": "https://untp.unece.org/docs/specification/identity-anchor",
+      "@context": {
+        "@protected": true
+      }
+    },
+    "DigitalTraceabilityEvent": {
+      "@protected": true,
+      "@id": "https://untp.unece.org/docs/specification/traceability-event",
+      "@context": {
+        "@protected": true
+      }
+    },
+    "RenderTemplate2024": {
+      "@protected": true,
+      "@id": "untp:RenderTemplate2024",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "mediaQuery": {
+          "@id": "untp:mediaQuery",
+          "@type": "xsd:string"
+        },
+        "template": {
+          "@id": "untp:template",
+          "@type": "xsd:string"
+        },
+        "url": {
+          "@id": "schema:url",
+          "@type": "xsd:anyURI"
+        },
+        "mediaType": {
+          "@id": "schema:encodingFormat"
+        },
+        "digestMultibase": {
+          "@id": "https://w3id.org/security#digestMultibase",
+          "@type": "https://w3id.org/security#multibase"
+        }
+      }
+    },
+    "IdentifierScheme": {
+      "@protected": true,
+      "@id": "unece:IdentifierScheme",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        }
+      }
+    },
+    "Party": {
+      "@protected": true,
+      "@id": "unece:Party",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        },
+        "registeredId": {
+          "@id": "unece:registeredId",
+          "@type": "xsd:string"
+        },
+        "idScheme": {
+          "@id": "unece:idScheme",
+          "@type": "@id",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            }
+          }
+        },
+        "registrationCountry": {
+          "@protected": true,
+          "@id": "unece:registrationCountry",
+          "@context": {
+            "@protected": true,
+            "countryCode": {
+              "@id": "unece:countryCode",
+              "@type": "@vocab",
+              "@context": {
+                "@protected": true,
+                "@vocab": "https://test.uncefact.org/vocabulary/country-id/"
+              }
+            },
+            "countryName": {
+              "@id": "unece:addressCountry",
+              "@type": "xsd:string"
+            }
+          }
+        },
+        "partyAddress": {
+          "@protected": true,
+          "@id": "unece:postalAddress",
+          "@context": {
+            "@protected": true,
+            "streetAddress": {
+              "@id": "schema:streetAddress",
+              "@type": "xsd:string"
+            },
+            "postalCode": {
+              "@id": "schema:postalCode",
+              "@type": "xsd:string"
+            },
+            "addressLocality": {
+              "@id": "schema:addressLocality",
+              "@type": "xsd:string"
+            },
+            "addressRegion": {
+              "@id": "schema:addressRegion",
+              "@type": "xsd:string"
+            },
+            "addressCountry": {
+              "@protected": true,
+              "@id": "unece:addressCountry",
+              "@context": {
+                "@protected": true,
+                "countryCode": {
+                  "@id": "unece:countryCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/country-id/"
+                  }
+                },
+                "countryName": {
+                  "@id": "unece:addressCountry",
+                  "@type": "xsd:string"
+                }
+              }
+            }
+          }
+        },
+        "organisationWebsite": {
+          "@id": "unece:website",
+          "@type": "xsd:anyURI"
+        },
+        "industryCategory": {
+          "@protected": true,
+          "@id": "unece:industryCategory",
+          "@context": {
+            "@protected": true,
+            "code": {
+              "@id": "unece:code",
+              "@type": "xsd:string"
+            },
+            "name": {
+              "@id": "schema:name"
+            },
+            "definition": {
+              "@id": "unece:definition",
+              "@type": "xsd:string"
+            },
+            "idScheme": {
+              "@id": "unece:idScheme",
+              "@type": "@id",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                }
+              }
+            }
+          }
+        },
+        "alsoKnownAs": {
+          "@id": "unece:alsoKnownAs",
+          "@type": "@id"
+        },
+        "foundingDate": {
+          "@id": "schema:foundingDate",
+          "@type": "xsd:date"
+        },
+        "immediateParent": {
+          "@protected": true,
+          "@id": "org:subOrganizationOf"
+        },
+        "ultimateParent": {
+          "@protected": true,
+          "@id": "org:transitiveSubOrganizationOf"
+        },
+        "subsidiaryRecords": {
+          "@protected": true,
+          "@id": "org:hasSubOrganization"
+        },
+        "relatedFacility": {
+          "@protected": true,
+          "@id": "org:hasSite"
+        },
+        "performanceClaim": {
+          "@id": "unece:performanceClaim",
+          "@type": "@id"
+        },
+        "recognitionScope": {
+          "@id": "unece:recognitionScope",
+          "@type": "@id"
+        }
+      }
+    },
+    "ConformityTopic": {
+      "@protected": true,
+      "@id": "skos:Concept",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "definition": {
+          "@id": "unece:definition",
+          "@type": "xsd:string"
+        }
+      }
+    },
+    "PerformanceMetric": {
+      "@protected": true,
+      "@id": "skos:Concept",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        }
+      }
+    },
+    "Criterion": {
+      "@protected": true,
+      "@id": "unece:Criterion",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        },
+        "version": {
+          "@id": "unece:version",
+          "@type": "xsd:string"
+        },
+        "status": {
+          "@id": "unece:status",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/criterion-status/"
+          }
+        },
+        "criteriaType": {
+          "@id": "unece:criteriaType",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/criteria-type/"
+          }
+        },
+        "documentation": {
+          "@id": "unece:documentation",
+          "@type": "xsd:anyURI"
+        },
+        "conformityTopic": {
+          "@id": "unece:conformityTopic",
+          "@type": "@id",
+          "@container": "@set"
+        },
+        "tag": {
+          "@id": "unece:tag",
+          "@type": "xsd:string"
+        },
+        "requiredPerformance": {
+          "@protected": true,
+          "@id": "unece:requiredPerformance",
+          "@context": {
+            "@protected": true,
+            "metric": {
+              "@id": "unece:metric",
+              "@type": "@id"
+            },
+            "measure": {
+              "@protected": true,
+              "@id": "unece:measuredValue",
+              "@context": {
+                "@protected": true,
+                "value": {
+                  "@id": "unece:value",
+                  "@type": "xsd:double"
+                },
+                "upperTolerance": {
+                  "@id": "unece:upperTolerance",
+                  "@type": "xsd:double"
+                },
+                "lowerTolerance": {
+                  "@id": "unece:lowerTolerance",
+                  "@type": "xsd:double"
+                },
+                "unit": {
+                  "@id": "unece:unitCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                  }
+                }
+              }
+            },
+            "score": {
+              "@protected": true,
+              "@id": "unece:performanceScore",
+              "@context": {
+                "@protected": true,
+                "code": {
+                  "@id": "unece:code",
+                  "@type": "xsd:string"
+                },
+                "rank": {
+                  "@id": "unece:rank",
+                  "@type": "xsd:integer"
+                },
+                "definition": {
+                  "@id": "unece:definition",
+                  "@type": "xsd:string"
+                }
+              }
+            },
+            "determination": {
+              "@id": "unece:performanceDetermination",
+              "@type": "@vocab",
+              "@context": {
+                "@vocab": "https://test.uncefact.org/vocabulary/conformity-determination/"
+              }
+            },
+            "qualitativeFinding": {
+              "@id": "unece:qualitativeFinding",
+              "@type": "xsd:string"
+            }
+          }
+        },
+        "isPartOf": {
+          "@id": "dcterms:isPartOf",
+          "@type": "@id"
+        },
+        "isRequiredBy": {
+          "@id": "dcterms:isRequiredBy",
+          "@type": "@id"
+        },
+        "isVersionOf": {
+          "@id": "dcterms:isVersionOf",
+          "@type": "@id"
+        }
+      }
+    },
+    "Regulation": {
+      "@protected": true,
+      "@id": "unece:Regulation",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        }
+      }
+    },
+    "Standard": {
+      "@protected": true,
+      "@id": "unece:Standard",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        }
+      }
+    },
+    "Claim": {
+      "@protected": true,
+      "@id": "unece:Claim",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        },
+        "referenceCriteria": {
+          "@id": "unece:referenceCriteria",
+          "@type": "@id"
+        },
+        "referenceRegulation": {
+          "@id": "unece:referenceRegulation",
+          "@type": "@id"
+        },
+        "referenceStandard": {
+          "@id": "unece:referenceStandard",
+          "@type": "@id"
+        },
+        "claimDate": {
+          "@id": "unece:claimDate",
+          "@type": "xsd:date"
+        },
+        "applicablePeriod": {
+          "@protected": true,
+          "@id": "unece:applicablePeriod",
+          "@context": {
+            "@protected": true,
+            "startDate": {
+              "@id": "unece:startDate",
+              "@type": "xsd:date"
+            },
+            "endDate": {
+              "@id": "unece:endDate",
+              "@type": "xsd:date"
+            },
+            "periodInformation": {
+              "@id": "unece:periodInformation",
+              "@type": "xsd:string"
+            }
+          }
+        },
+        "claimedPerformance": {
+          "@protected": true,
+          "@id": "unece:claimedPerformance",
+          "@context": {
+            "@protected": true,
+            "metric": {
+              "@id": "unece:metric",
+              "@type": "@id"
+            },
+            "measure": {
+              "@protected": true,
+              "@id": "unece:measuredValue",
+              "@context": {
+                "@protected": true,
+                "value": {
+                  "@id": "unece:value",
+                  "@type": "xsd:double"
+                },
+                "upperTolerance": {
+                  "@id": "unece:upperTolerance",
+                  "@type": "xsd:double"
+                },
+                "lowerTolerance": {
+                  "@id": "unece:lowerTolerance",
+                  "@type": "xsd:double"
+                },
+                "unit": {
+                  "@id": "unece:unitCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                  }
+                }
+              }
+            },
+            "score": {
+              "@protected": true,
+              "@id": "unece:performanceScore",
+              "@context": {
+                "@protected": true,
+                "code": {
+                  "@id": "unece:code",
+                  "@type": "xsd:string"
+                },
+                "rank": {
+                  "@id": "unece:rank",
+                  "@type": "xsd:integer"
+                },
+                "definition": {
+                  "@id": "unece:definition",
+                  "@type": "xsd:string"
+                }
+              }
+            },
+            "determination": {
+              "@id": "unece:performanceDetermination",
+              "@type": "@vocab",
+              "@context": {
+                "@vocab": "https://test.uncefact.org/vocabulary/conformity-determination/"
+              }
+            },
+            "qualitativeFinding": {
+              "@id": "unece:qualitativeFinding",
+              "@type": "xsd:string"
+            }
+          }
+        },
+        "evidence": {
+          "@protected": true,
+          "@id": "unece:evidence",
+          "@context": {
+            "@protected": true,
+            "linkURL": {
+              "@id": "unece:linkURL",
+              "@type": "xsd:anyURI"
+            },
+            "linkName": {
+              "@id": "unece:linkName",
+              "@type": "xsd:string"
+            },
+            "digestMultibase": {
+              "@id": "https://w3id.org/security#digestMultibase",
+              "@type": "https://w3id.org/security#multibase"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            },
+            "linkType": {
+              "@id": "unece:linkType",
+              "@type": "@id"
+            }
+          }
+        },
+        "chainOfCustodyMethod": {
+          "@id": "unece:chainOfCustodyMethod",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/chain-of-custody-method/"
+          }
+        }
+      }
+    },
+    "Facility": {
+      "@protected": true,
+      "@id": "unece:Facility",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        },
+        "registeredId": {
+          "@id": "unece:registeredId",
+          "@type": "xsd:string"
+        },
+        "idScheme": {
+          "@id": "unece:idScheme",
+          "@type": "@id",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            }
+          }
+        },
+        "countryOfOperation": {
+          "@protected": true,
+          "@id": "unece:countryOfOperation",
+          "@context": {
+            "@protected": true,
+            "countryCode": {
+              "@id": "unece:countryCode",
+              "@type": "@vocab",
+              "@context": {
+                "@protected": true,
+                "@vocab": "https://test.uncefact.org/vocabulary/country-id/"
+              }
+            },
+            "countryName": {
+              "@id": "unece:addressCountry",
+              "@type": "xsd:string"
+            }
+          }
+        },
+        "processCategory": {
+          "@protected": true,
+          "@id": "unece:processCategory",
+          "@context": {
+            "@protected": true,
+            "code": {
+              "@id": "unece:code",
+              "@type": "xsd:string"
+            },
+            "name": {
+              "@id": "schema:name"
+            },
+            "definition": {
+              "@id": "unece:definition",
+              "@type": "xsd:string"
+            },
+            "idScheme": {
+              "@id": "unece:idScheme",
+              "@type": "@id",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                }
+              }
+            }
+          }
+        },
+        "relatedParty": {
+          "@protected": true,
+          "@id": "unece:relatedParty",
+          "@context": {
+            "@protected": true,
+            "role": {
+              "@id": "unece:role",
+              "@type": "@vocab",
+              "@context": {
+                "@protected": true,
+                "@vocab": "https://test.uncefact.org/vocabulary/party-role/"
+              }
+            },
+            "party": {
+              "@id": "unece:relatedParty",
+              "@type": "@id"
+            }
+          }
+        },
+        "relatedDocument": {
+          "@protected": true,
+          "@id": "unece:relatedDocument",
+          "@context": {
+            "@protected": true,
+            "linkURL": {
+              "@id": "unece:linkURL",
+              "@type": "xsd:anyURI"
+            },
+            "linkName": {
+              "@id": "unece:linkName",
+              "@type": "xsd:string"
+            },
+            "digestMultibase": {
+              "@id": "https://w3id.org/security#digestMultibase",
+              "@type": "https://w3id.org/security#multibase"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            },
+            "linkType": {
+              "@id": "unece:linkType",
+              "@type": "@id"
+            }
+          }
+        },
+        "alsoKnownAs": {
+          "@id": "unece:alsoKnownAs",
+          "@type": "@id"
+        },
+        "locationInformation": {
+          "@protected": true,
+          "@id": "unece:locatedAt",
+          "@context": {
+            "@protected": true,
+            "plusCode": {
+              "@id": "unece:plusCode",
+              "@type": "xsd:anyURI"
+            },
+            "geoLocation": {
+              "@protected": true,
+              "@id": "unece:geoLocation",
+              "@context": {
+                "@protected": true,
+                "latitude": {
+                  "@id": "unece:latitude",
+                  "@type": "xsd:double"
+                },
+                "longitude": {
+                  "@id": "unece:longitude",
+                  "@type": "xsd:double"
+                }
+              }
+            },
+            "geoBoundary": {
+              "@protected": true,
+              "@id": "unece:geoBoundary",
+              "@context": {
+                "@protected": true,
+                "latitude": {
+                  "@id": "unece:latitude",
+                  "@type": "xsd:double"
+                },
+                "longitude": {
+                  "@id": "unece:longitude",
+                  "@type": "xsd:double"
+                }
+              }
+            },
+            "geolocationEvidence": {
+              "@protected": true,
+              "@id": "unece:evidence",
+              "@context": {
+                "@protected": true,
+                "linkURL": {
+                  "@id": "unece:linkURL",
+                  "@type": "xsd:anyURI"
+                },
+                "linkName": {
+                  "@id": "unece:linkName",
+                  "@type": "xsd:string"
+                },
+                "digestMultibase": {
+                  "@id": "https://w3id.org/security#digestMultibase",
+                  "@type": "https://w3id.org/security#multibase"
+                },
+                "mediaType": {
+                  "@id": "schema:encodingFormat"
+                },
+                "linkType": {
+                  "@id": "unece:linkType",
+                  "@type": "@id"
+                }
+              }
+            }
+          }
+        },
+        "address": {
+          "@protected": true,
+          "@id": "unece:postalAddress",
+          "@context": {
+            "@protected": true,
+            "streetAddress": {
+              "@id": "schema:streetAddress",
+              "@type": "xsd:string"
+            },
+            "postalCode": {
+              "@id": "schema:postalCode",
+              "@type": "xsd:string"
+            },
+            "addressLocality": {
+              "@id": "schema:addressLocality",
+              "@type": "xsd:string"
+            },
+            "addressRegion": {
+              "@id": "schema:addressRegion",
+              "@type": "xsd:string"
+            },
+            "addressCountry": {
+              "@protected": true,
+              "@id": "unece:addressCountry",
+              "@context": {
+                "@protected": true,
+                "countryCode": {
+                  "@id": "unece:countryCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/country-id/"
+                  }
+                },
+                "countryName": {
+                  "@id": "unece:addressCountry",
+                  "@type": "xsd:string"
+                }
+              }
+            }
+          }
+        },
+        "materialUsage": {
+          "@protected": true,
+          "@id": "unece:facilityMaterialUsage",
+          "@context": {
+            "@protected": true,
+            "applicablePeriod": {
+              "@protected": true,
+              "@id": "unece:applicablePeriod",
+              "@context": {
+                "@protected": true,
+                "startDate": {
+                  "@id": "unece:startDate",
+                  "@type": "xsd:date"
+                },
+                "endDate": {
+                  "@id": "unece:endDate",
+                  "@type": "xsd:date"
+                },
+                "periodInformation": {
+                  "@id": "unece:periodInformation",
+                  "@type": "xsd:string"
+                }
+              }
+            },
+            "materialConsumed": {
+              "@protected": true,
+              "@id": "unece:materialConsumed",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                },
+                "originCountry": {
+                  "@protected": true,
+                  "@id": "unece:originCountry",
+                  "@context": {
+                    "@protected": true,
+                    "countryCode": {
+                      "@id": "unece:countryCode",
+                      "@type": "@vocab",
+                      "@context": {
+                        "@protected": true,
+                        "@vocab": "https://test.uncefact.org/vocabulary/country-id/"
+                      }
+                    },
+                    "countryName": {
+                      "@id": "unece:addressCountry",
+                      "@type": "xsd:string"
+                    }
+                  }
+                },
+                "materialType": {
+                  "@protected": true,
+                  "@id": "unece:materialType",
+                  "@context": {
+                    "@protected": true,
+                    "code": {
+                      "@id": "unece:code",
+                      "@type": "xsd:string"
+                    },
+                    "name": {
+                      "@id": "schema:name"
+                    },
+                    "definition": {
+                      "@id": "unece:definition",
+                      "@type": "xsd:string"
+                    },
+                    "idScheme": {
+                      "@id": "unece:idScheme",
+                      "@type": "@id",
+                      "@context": {
+                        "@protected": true,
+                        "name": {
+                          "@id": "schema:name"
+                        }
+                      }
+                    }
+                  }
+                },
+                "massFraction": {
+                  "@id": "unece:massFraction",
+                  "@type": "xsd:double"
+                },
+                "mass": {
+                  "@protected": true,
+                  "@id": "unece:mass",
+                  "@context": {
+                    "@protected": true,
+                    "value": {
+                      "@id": "unece:value",
+                      "@type": "xsd:double"
+                    },
+                    "upperTolerance": {
+                      "@id": "unece:upperTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "lowerTolerance": {
+                      "@id": "unece:lowerTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "unit": {
+                      "@id": "unece:unitCode",
+                      "@type": "@vocab",
+                      "@context": {
+                        "@protected": true,
+                        "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                      }
+                    }
+                  }
+                },
+                "recycledMassFraction": {
+                  "@id": "unece:recycledMassFraction",
+                  "@type": "xsd:double"
+                },
+                "hazardous": {
+                  "@id": "unece:hazardous",
+                  "@type": "xsd:boolean"
+                },
+                "symbol": {
+                  "@protected": true,
+                  "@id": "unece:symbol",
+                  "@context": {
+                    "@protected": true,
+                    "name": {
+                      "@id": "schema:name"
+                    },
+                    "description": {
+                      "@id": "schema:description"
+                    },
+                    "imageData": {
+                      "@id": "unece:imageData",
+                      "@type": "xsd:string"
+                    },
+                    "mediaType": {
+                      "@id": "schema:encodingFormat"
+                    }
+                  }
+                },
+                "materialSafetyInformation": {
+                  "@protected": true,
+                  "@id": "unece:materialSafetyInformation",
+                  "@context": {
+                    "@protected": true,
+                    "linkURL": {
+                      "@id": "unece:linkURL",
+                      "@type": "xsd:anyURI"
+                    },
+                    "linkName": {
+                      "@id": "unece:linkName",
+                      "@type": "xsd:string"
+                    },
+                    "digestMultibase": {
+                      "@id": "https://w3id.org/security#digestMultibase",
+                      "@type": "https://w3id.org/security#multibase"
+                    },
+                    "mediaType": {
+                      "@id": "schema:encodingFormat"
+                    },
+                    "linkType": {
+                      "@id": "unece:linkType",
+                      "@type": "@id"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "performanceClaim": {
+          "@id": "unece:performanceClaim",
+          "@type": "@id"
+        }
+      }
+    },
+    "ConformityScheme": {
+      "@protected": true,
+      "@id": "unece:Scheme",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        },
+        "owner": {
+          "@id": "unece:owner",
+          "@type": "@id"
+        },
+        "schemeDeclaration": {
+          "@protected": true,
+          "@id": "unece:schemeDeclaration",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            },
+            "description": {
+              "@id": "schema:description"
+            },
+            "declarationDate": {
+              "@id": "unece:declarationDate",
+              "@type": "xsd:date"
+            },
+            "validFrom": {
+              "@id": "unece:validFrom",
+              "@type": "xsd:date"
+            },
+            "validUntil": {
+              "@id": "unece:validUntil",
+              "@type": "xsd:date"
+            },
+            "status": {
+              "@id": "unece:status",
+              "@type": "@vocab",
+              "@context": {
+                "@protected": true,
+                "@vocab": "https://test.uncefact.org/vocabulary/criterion-status/"
+              }
+            },
+            "processDeclaration": {
+              "@protected": true,
+              "@id": "unece:processDeclaration",
+              "@context": {
+                "@protected": true,
+                "processArea": {
+                  "@id": "unece:processArea",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/scheme-process-area/"
+                  }
+                },
+                "description": {
+                  "@id": "schema:description"
+                },
+                "notApplicable": {
+                  "@id": "unece:notApplicable",
+                  "@type": "xsd:boolean"
+                },
+                "standardAlignment": {
+                  "@protected": true,
+                  "@id": "unece:standardAlignment",
+                  "@context": {
+                    "@protected": true,
+                    "standard": {
+                      "@id": "unece:alignmentStandard",
+                      "@type": "@id"
+                    },
+                    "alignmentLevel": {
+                      "@id": "unece:alignmentLevel",
+                      "@type": "@vocab",
+                      "@context": {
+                        "@protected": true,
+                        "@vocab": "https://test.uncefact.org/vocabulary/scheme-alignment-level/"
+                      }
+                    }
+                  }
+                },
+                "evidence": {
+                  "@protected": true,
+                  "@id": "unece:evidence",
+                  "@context": {
+                    "@protected": true,
+                    "linkURL": {
+                      "@id": "unece:linkURL",
+                      "@type": "xsd:anyURI"
+                    },
+                    "linkName": {
+                      "@id": "unece:linkName",
+                      "@type": "xsd:string"
+                    },
+                    "digestMultibase": {
+                      "@id": "https://w3id.org/security#digestMultibase",
+                      "@type": "https://w3id.org/security#multibase"
+                    },
+                    "mediaType": {
+                      "@id": "schema:encodingFormat"
+                    },
+                    "linkType": {
+                      "@id": "unece:linkType",
+                      "@type": "@id"
+                    }
+                  }
+                }
+              }
+            },
+            "conformsTo": {
+              "@protected": true,
+              "@id": "unece:conformsTo",
+              "@context": {
+                "@protected": true,
+                "linkURL": {
+                  "@id": "unece:linkURL",
+                  "@type": "xsd:anyURI"
+                },
+                "linkName": {
+                  "@id": "unece:linkName",
+                  "@type": "xsd:string"
+                },
+                "digestMultibase": {
+                  "@id": "https://w3id.org/security#digestMultibase",
+                  "@type": "https://w3id.org/security#multibase"
+                },
+                "mediaType": {
+                  "@id": "schema:encodingFormat"
+                },
+                "linkType": {
+                  "@id": "unece:linkType",
+                  "@type": "@id"
+                }
+              }
+            },
+            "contactPoint": {
+              "@protected": true,
+              "@id": "unece:contactPoint",
+              "@context": {
+                "@protected": true,
+                "email": {
+                  "@id": "unece:email",
+                  "@type": "xsd:string"
+                },
+                "website": {
+                  "@id": "unece:website",
+                  "@type": "xsd:anyURI"
+                }
+              }
+            },
+            "documentation": {
+              "@id": "unece:documentation",
+              "@type": "xsd:anyURI"
+            },
+            "declarationEvidence": {
+              "@protected": true,
+              "@id": "unece:declarationEvidence",
+              "@context": {
+                "@protected": true,
+                "linkURL": {
+                  "@id": "unece:linkURL",
+                  "@type": "xsd:anyURI"
+                },
+                "linkName": {
+                  "@id": "unece:linkName",
+                  "@type": "xsd:string"
+                },
+                "digestMultibase": {
+                  "@id": "https://w3id.org/security#digestMultibase",
+                  "@type": "https://w3id.org/security#multibase"
+                },
+                "mediaType": {
+                  "@id": "schema:encodingFormat"
+                },
+                "linkType": {
+                  "@id": "unece:linkType",
+                  "@type": "@id"
+                }
+              }
+            }
+          }
+        },
+        "schemeAuthority": {
+          "@id": "unece:schemeAuthority",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/scheme-authority/"
+          }
+        },
+        "authorityEvidence": {
+          "@protected": true,
+          "@id": "unece:authorityEvidence",
+          "@context": {
+            "@protected": true,
+            "linkURL": {
+              "@id": "unece:linkURL",
+              "@type": "xsd:anyURI"
+            },
+            "linkName": {
+              "@id": "unece:linkName",
+              "@type": "xsd:string"
+            },
+            "digestMultibase": {
+              "@id": "https://w3id.org/security#digestMultibase",
+              "@type": "https://w3id.org/security#multibase"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            },
+            "linkType": {
+              "@id": "unece:linkType",
+              "@type": "@id"
+            }
+          }
+        },
+        "version": {
+          "@id": "unece:version",
+          "@type": "xsd:string"
+        },
+        "validFrom": {
+          "@id": "unece:validFrom",
+          "@type": "xsd:date"
+        },
+        "validUntil": {
+          "@id": "unece:validUntil",
+          "@type": "xsd:date"
+        },
+        "status": {
+          "@id": "unece:status",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/criterion-status/"
+          }
+        },
+        "schemeScoringFramework": {
+          "@protected": true,
+          "@id": "unece:schemeScoringFramework",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            },
+            "description": {
+              "@id": "schema:description"
+            },
+            "score": {
+              "@protected": true,
+              "@id": "unece:performanceScore",
+              "@context": {
+                "@protected": true,
+                "code": {
+                  "@id": "unece:code",
+                  "@type": "xsd:string"
+                },
+                "rank": {
+                  "@id": "unece:rank",
+                  "@type": "xsd:integer"
+                },
+                "definition": {
+                  "@id": "unece:definition",
+                  "@type": "xsd:string"
+                }
+              }
+            }
+          }
+        },
+        "documentation": {
+          "@id": "unece:documentation",
+          "@type": "xsd:anyURI"
+        },
+        "dataLicense": {
+          "@id": "unece:dataLicense",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/license-type/"
+          }
+        },
+        "establishedDate": {
+          "@id": "unece:establishedDate",
+          "@type": "xsd:date"
+        },
+        "geographicScope": {
+          "@protected": true,
+          "@id": "unece:geographicScope",
+          "@context": {
+            "@protected": true,
+            "code": {
+              "@id": "unece:code",
+              "@type": "xsd:string"
+            },
+            "name": {
+              "@id": "schema:name"
+            },
+            "definition": {
+              "@id": "unece:definition",
+              "@type": "xsd:string"
+            },
+            "idScheme": {
+              "@id": "unece:idScheme",
+              "@type": "@id",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                }
+              }
+            }
+          }
+        },
+        "industryScope": {
+          "@protected": true,
+          "@id": "unece:industryScope",
+          "@context": {
+            "@protected": true,
+            "code": {
+              "@id": "unece:code",
+              "@type": "xsd:string"
+            },
+            "name": {
+              "@id": "schema:name"
+            },
+            "definition": {
+              "@id": "unece:definition",
+              "@type": "xsd:string"
+            },
+            "idScheme": {
+              "@id": "unece:idScheme",
+              "@type": "@id",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                }
+              }
+            }
+          }
+        },
+        "trustmark": {
+          "@protected": true,
+          "@id": "unece:trustmark",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            },
+            "description": {
+              "@id": "schema:description"
+            },
+            "imageData": {
+              "@id": "unece:imageData",
+              "@type": "xsd:string"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            }
+          }
+        },
+        "conformsTo": {
+          "@protected": true,
+          "@id": "unece:conformsTo",
+          "@context": {
+            "@protected": true,
+            "linkURL": {
+              "@id": "unece:linkURL",
+              "@type": "xsd:anyURI"
+            },
+            "linkName": {
+              "@id": "unece:linkName",
+              "@type": "xsd:string"
+            },
+            "digestMultibase": {
+              "@id": "https://w3id.org/security#digestMultibase",
+              "@type": "https://w3id.org/security#multibase"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            },
+            "linkType": {
+              "@id": "unece:linkType",
+              "@type": "@id"
+            }
+          }
+        },
+        "includedProfile": {
+          "@id": "unece:includedProfile",
+          "@type": "@id"
+        }
+      }
+    },
+    "ConformityProfile": {
+      "@protected": true,
+      "@id": "unece:ConformityProfile",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        },
+        "version": {
+          "@id": "unece:version",
+          "@type": "xsd:string"
+        },
+        "validFrom": {
+          "@id": "unece:validFrom",
+          "@type": "xsd:date"
+        },
+        "status": {
+          "@id": "unece:status",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/criterion-status/"
+          }
+        },
+        "objectType": {
+          "@id": "unece:objectType",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/assessment-object-type/"
+          }
+        },
+        "optionalCriteria": {
+          "@id": "unece:optionalCriteria",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/optional-criteria/"
+          }
+        },
+        "standardAlignment": {
+          "@protected": true,
+          "@id": "unece:standardAlignment",
+          "@context": {
+            "@protected": true,
+            "standard": {
+              "@id": "unece:alignmentStandard",
+              "@type": "@id"
+            },
+            "alignmentLevel": {
+              "@id": "unece:alignmentLevel",
+              "@type": "@vocab",
+              "@context": {
+                "@protected": true,
+                "@vocab": "https://test.uncefact.org/vocabulary/scheme-alignment-level/"
+              }
+            }
+          }
+        },
+        "regulatoryAlignment": {
+          "@protected": true,
+          "@id": "unece:regulatoryAlignment",
+          "@context": {
+            "@protected": true,
+            "regulation": {
+              "@id": "unece:alignmentRegulation",
+              "@type": "@id"
+            },
+            "alignmentLevel": {
+              "@id": "unece:alignmentLevel",
+              "@type": "@vocab",
+              "@context": {
+                "@protected": true,
+                "@vocab": "https://test.uncefact.org/vocabulary/scheme-alignment-level/"
+              }
+            }
+          }
+        },
+        "criterionScoringFramework": {
+          "@protected": true,
+          "@id": "unece:criterionScoringFramework",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            },
+            "description": {
+              "@id": "schema:description"
+            },
+            "score": {
+              "@protected": true,
+              "@id": "unece:performanceScore",
+              "@context": {
+                "@protected": true,
+                "code": {
+                  "@id": "unece:code",
+                  "@type": "xsd:string"
+                },
+                "rank": {
+                  "@id": "unece:rank",
+                  "@type": "xsd:integer"
+                },
+                "definition": {
+                  "@id": "unece:definition",
+                  "@type": "xsd:string"
+                }
+              }
+            }
+          }
+        },
+        "documentation": {
+          "@id": "unece:documentation",
+          "@type": "xsd:anyURI"
+        },
+        "criterion": {
+          "@id": "unece:includesCriterion",
+          "@type": "@id"
+        },
+        "scope": {
+          "@protected": true,
+          "@id": "unece:scope",
+          "@context": {
+            "@protected": true,
+            "code": {
+              "@id": "unece:code",
+              "@type": "xsd:string"
+            },
+            "name": {
+              "@id": "schema:name"
+            },
+            "definition": {
+              "@id": "unece:definition",
+              "@type": "xsd:string"
+            },
+            "idScheme": {
+              "@id": "unece:idScheme",
+              "@type": "@id",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                }
+              }
+            }
+          }
+        },
+        "scheme": {
+          "@id": "unece:idScheme",
+          "@type": "@id"
+        }
+      }
+    },
+    "Product": {
+      "@protected": true,
+      "@id": "unece:Product",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        },
+        "idScheme": {
+          "@id": "unece:idScheme",
+          "@type": "@id",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            }
+          }
+        },
+        "modelNumber": {
+          "@id": "unece:modelNumber",
+          "@type": "xsd:string"
+        },
+        "batchNumber": {
+          "@id": "unece:batchNumber",
+          "@type": "xsd:string"
+        },
+        "itemNumber": {
+          "@id": "unece:itemNumber",
+          "@type": "xsd:string"
+        },
+        "idGranularity": {
+          "@id": "unece:idGranularity",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/product-idgranularity/"
+          }
+        },
+        "characteristics": {
+          "@id": "unece:productCharacteristics",
+          "@context": {
+            "@vocab": "https://test.uncefact.org/vocabulary/Characteristics/"
+          }
+        },
+        "productImage": {
+          "@protected": true,
+          "@id": "unece:productImage",
+          "@context": {
+            "@protected": true,
+            "linkURL": {
+              "@id": "unece:linkURL",
+              "@type": "xsd:anyURI"
+            },
+            "linkName": {
+              "@id": "unece:linkName",
+              "@type": "xsd:string"
+            },
+            "digestMultibase": {
+              "@id": "https://w3id.org/security#digestMultibase",
+              "@type": "https://w3id.org/security#multibase"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            },
+            "linkType": {
+              "@id": "unece:linkType",
+              "@type": "@id"
+            }
+          }
+        },
+        "productCategory": {
+          "@protected": true,
+          "@id": "unece:productCategory",
+          "@context": {
+            "@protected": true,
+            "code": {
+              "@id": "unece:code",
+              "@type": "xsd:string"
+            },
+            "name": {
+              "@id": "schema:name"
+            },
+            "definition": {
+              "@id": "unece:definition",
+              "@type": "xsd:string"
+            },
+            "idScheme": {
+              "@id": "unece:idScheme",
+              "@type": "@id",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                }
+              }
+            }
+          }
+        },
+        "relatedDocument": {
+          "@protected": true,
+          "@id": "unece:relatedDocument",
+          "@context": {
+            "@protected": true,
+            "linkURL": {
+              "@id": "unece:linkURL",
+              "@type": "xsd:anyURI"
+            },
+            "linkName": {
+              "@id": "unece:linkName",
+              "@type": "xsd:string"
+            },
+            "digestMultibase": {
+              "@id": "https://w3id.org/security#digestMultibase",
+              "@type": "https://w3id.org/security#multibase"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            },
+            "linkType": {
+              "@id": "unece:linkType",
+              "@type": "@id"
+            }
+          }
+        },
+        "relatedParty": {
+          "@protected": true,
+          "@id": "unece:relatedParty",
+          "@context": {
+            "@protected": true,
+            "role": {
+              "@id": "unece:role",
+              "@type": "@vocab",
+              "@context": {
+                "@protected": true,
+                "@vocab": "https://test.uncefact.org/vocabulary/party-role/"
+              }
+            },
+            "party": {
+              "@id": "unece:relatedParty",
+              "@type": "@id"
+            }
+          }
+        },
+        "producedAtFacility": {
+          "@id": "unece:producedAtFacility",
+          "@type": "@id"
+        },
+        "productionDate": {
+          "@id": "unece:productionDate",
+          "@type": "xsd:date"
+        },
+        "expiryDate": {
+          "@id": "unece:expiryDate",
+          "@type": "xsd:date"
+        },
+        "countryOfProduction": {
+          "@protected": true,
+          "@id": "unece:countryOfProduction",
+          "@context": {
+            "@protected": true,
+            "countryCode": {
+              "@id": "unece:countryCode",
+              "@type": "@vocab",
+              "@context": {
+                "@protected": true,
+                "@vocab": "https://test.uncefact.org/vocabulary/country-id/"
+              }
+            },
+            "countryName": {
+              "@id": "unece:addressCountry",
+              "@type": "xsd:string"
+            }
+          }
+        },
+        "dimensions": {
+          "@protected": true,
+          "@id": "unece:dimensions",
+          "@context": {
+            "@protected": true,
+            "weight": {
+              "@protected": true,
+              "@id": "unece:weight",
+              "@context": {
+                "@protected": true,
+                "value": {
+                  "@id": "unece:value",
+                  "@type": "xsd:double"
+                },
+                "upperTolerance": {
+                  "@id": "unece:upperTolerance",
+                  "@type": "xsd:double"
+                },
+                "lowerTolerance": {
+                  "@id": "unece:lowerTolerance",
+                  "@type": "xsd:double"
+                },
+                "unit": {
+                  "@id": "unece:unitCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                  }
+                }
+              }
+            },
+            "length": {
+              "@protected": true,
+              "@id": "unece:length",
+              "@context": {
+                "@protected": true,
+                "value": {
+                  "@id": "unece:value",
+                  "@type": "xsd:double"
+                },
+                "upperTolerance": {
+                  "@id": "unece:upperTolerance",
+                  "@type": "xsd:double"
+                },
+                "lowerTolerance": {
+                  "@id": "unece:lowerTolerance",
+                  "@type": "xsd:double"
+                },
+                "unit": {
+                  "@id": "unece:unitCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                  }
+                }
+              }
+            },
+            "width": {
+              "@protected": true,
+              "@id": "unece:width",
+              "@context": {
+                "@protected": true,
+                "value": {
+                  "@id": "unece:value",
+                  "@type": "xsd:double"
+                },
+                "upperTolerance": {
+                  "@id": "unece:upperTolerance",
+                  "@type": "xsd:double"
+                },
+                "lowerTolerance": {
+                  "@id": "unece:lowerTolerance",
+                  "@type": "xsd:double"
+                },
+                "unit": {
+                  "@id": "unece:unitCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                  }
+                }
+              }
+            },
+            "height": {
+              "@protected": true,
+              "@id": "unece:height",
+              "@context": {
+                "@protected": true,
+                "value": {
+                  "@id": "unece:value",
+                  "@type": "xsd:double"
+                },
+                "upperTolerance": {
+                  "@id": "unece:upperTolerance",
+                  "@type": "xsd:double"
+                },
+                "lowerTolerance": {
+                  "@id": "unece:lowerTolerance",
+                  "@type": "xsd:double"
+                },
+                "unit": {
+                  "@id": "unece:unitCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                  }
+                }
+              }
+            },
+            "volume": {
+              "@protected": true,
+              "@id": "unece:volume",
+              "@context": {
+                "@protected": true,
+                "value": {
+                  "@id": "unece:value",
+                  "@type": "xsd:double"
+                },
+                "upperTolerance": {
+                  "@id": "unece:upperTolerance",
+                  "@type": "xsd:double"
+                },
+                "lowerTolerance": {
+                  "@id": "unece:lowerTolerance",
+                  "@type": "xsd:double"
+                },
+                "unit": {
+                  "@id": "unece:unitCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "materialProvenance": {
+          "@protected": true,
+          "@id": "unece:materialProvenance",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            },
+            "originCountry": {
+              "@protected": true,
+              "@id": "unece:originCountry",
+              "@context": {
+                "@protected": true,
+                "countryCode": {
+                  "@id": "unece:countryCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/country-id/"
+                  }
+                },
+                "countryName": {
+                  "@id": "unece:addressCountry",
+                  "@type": "xsd:string"
+                }
+              }
+            },
+            "materialType": {
+              "@protected": true,
+              "@id": "unece:materialType",
+              "@context": {
+                "@protected": true,
+                "code": {
+                  "@id": "unece:code",
+                  "@type": "xsd:string"
+                },
+                "name": {
+                  "@id": "schema:name"
+                },
+                "definition": {
+                  "@id": "unece:definition",
+                  "@type": "xsd:string"
+                },
+                "idScheme": {
+                  "@id": "unece:idScheme",
+                  "@type": "@id",
+                  "@context": {
+                    "@protected": true,
+                    "name": {
+                      "@id": "schema:name"
+                    }
+                  }
+                }
+              }
+            },
+            "massFraction": {
+              "@id": "unece:massFraction",
+              "@type": "xsd:double"
+            },
+            "mass": {
+              "@protected": true,
+              "@id": "unece:mass",
+              "@context": {
+                "@protected": true,
+                "value": {
+                  "@id": "unece:value",
+                  "@type": "xsd:double"
+                },
+                "upperTolerance": {
+                  "@id": "unece:upperTolerance",
+                  "@type": "xsd:double"
+                },
+                "lowerTolerance": {
+                  "@id": "unece:lowerTolerance",
+                  "@type": "xsd:double"
+                },
+                "unit": {
+                  "@id": "unece:unitCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                  }
+                }
+              }
+            },
+            "recycledMassFraction": {
+              "@id": "unece:recycledMassFraction",
+              "@type": "xsd:double"
+            },
+            "hazardous": {
+              "@id": "unece:hazardous",
+              "@type": "xsd:boolean"
+            },
+            "symbol": {
+              "@protected": true,
+              "@id": "unece:symbol",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                },
+                "description": {
+                  "@id": "schema:description"
+                },
+                "imageData": {
+                  "@id": "unece:imageData",
+                  "@type": "xsd:string"
+                },
+                "mediaType": {
+                  "@id": "schema:encodingFormat"
+                }
+              }
+            },
+            "materialSafetyInformation": {
+              "@protected": true,
+              "@id": "unece:materialSafetyInformation",
+              "@context": {
+                "@protected": true,
+                "linkURL": {
+                  "@id": "unece:linkURL",
+                  "@type": "xsd:anyURI"
+                },
+                "linkName": {
+                  "@id": "unece:linkName",
+                  "@type": "xsd:string"
+                },
+                "digestMultibase": {
+                  "@id": "https://w3id.org/security#digestMultibase",
+                  "@type": "https://w3id.org/security#multibase"
+                },
+                "mediaType": {
+                  "@id": "schema:encodingFormat"
+                },
+                "linkType": {
+                  "@id": "unece:linkType",
+                  "@type": "@id"
+                }
+              }
+            },
+            "substanceOfConcern": {
+              "@id": "unece:substanceOfConcern",
+              "@type": "@id",
+              "@context": {
+                "@protected": true,
+                "id": "@id",
+                "type": "@type",
+                "name": {
+                  "@id": "schema:name"
+                },
+                "substanceIdentifier": {
+                  "@id": "unece:substanceIdentifier",
+                  "@type": "xsd:string"
+                },
+                "idScheme": {
+                  "@id": "unece:idScheme",
+                  "@type": "@id",
+                  "@context": {
+                    "@protected": true,
+                    "name": {
+                      "@id": "schema:name"
+                    }
+                  }
+                },
+                "regulatoryList": {
+                  "@id": "unece:regulatoryList",
+                  "@type": "@id",
+                  "@context": {
+                    "@protected": true,
+                    "code": {
+                      "@id": "unece:code",
+                      "@type": "xsd:string"
+                    },
+                    "name": {
+                      "@id": "schema:name"
+                    },
+                    "definition": {
+                      "@id": "unece:definition",
+                      "@type": "xsd:string"
+                    },
+                    "idScheme": {
+                      "@id": "unece:idScheme",
+                      "@type": "@id",
+                      "@context": {
+                        "@protected": true,
+                        "name": {
+                          "@id": "schema:name"
+                        }
+                      }
+                    }
+                  }
+                },
+                "concentration": {
+                  "@id": "unece:concentration",
+                  "@type": "@id",
+                  "@context": {
+                    "@protected": true,
+                    "value": {
+                      "@id": "unece:value",
+                      "@type": "xsd:double"
+                    },
+                    "unit": {
+                      "@id": "unece:unitCode",
+                      "@type": "@vocab",
+                      "@context": {
+                        "@protected": true,
+                        "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                      }
+                    }
+                  }
+                },
+                "substanceLocation": {
+                  "@id": "unece:substanceLocation",
+                  "@type": "xsd:string"
+                }
+              }
+            }
+          }
+        },
+        "packaging": {
+          "@protected": true,
+          "@id": "unece:packaging",
+          "@context": {
+            "@protected": true,
+            "description": {
+              "@id": "schema:description"
+            },
+            "dimensions": {
+              "@protected": true,
+              "@id": "unece:dimensions",
+              "@context": {
+                "@protected": true,
+                "weight": {
+                  "@protected": true,
+                  "@id": "unece:weight",
+                  "@context": {
+                    "@protected": true,
+                    "value": {
+                      "@id": "unece:value",
+                      "@type": "xsd:double"
+                    },
+                    "upperTolerance": {
+                      "@id": "unece:upperTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "lowerTolerance": {
+                      "@id": "unece:lowerTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "unit": {
+                      "@id": "unece:unitCode",
+                      "@type": "@vocab",
+                      "@context": {
+                        "@protected": true,
+                        "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                      }
+                    }
+                  }
+                },
+                "length": {
+                  "@protected": true,
+                  "@id": "unece:length",
+                  "@context": {
+                    "@protected": true,
+                    "value": {
+                      "@id": "unece:value",
+                      "@type": "xsd:double"
+                    },
+                    "upperTolerance": {
+                      "@id": "unece:upperTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "lowerTolerance": {
+                      "@id": "unece:lowerTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "unit": {
+                      "@id": "unece:unitCode",
+                      "@type": "@vocab",
+                      "@context": {
+                        "@protected": true,
+                        "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                      }
+                    }
+                  }
+                },
+                "width": {
+                  "@protected": true,
+                  "@id": "unece:width",
+                  "@context": {
+                    "@protected": true,
+                    "value": {
+                      "@id": "unece:value",
+                      "@type": "xsd:double"
+                    },
+                    "upperTolerance": {
+                      "@id": "unece:upperTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "lowerTolerance": {
+                      "@id": "unece:lowerTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "unit": {
+                      "@id": "unece:unitCode",
+                      "@type": "@vocab",
+                      "@context": {
+                        "@protected": true,
+                        "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                      }
+                    }
+                  }
+                },
+                "height": {
+                  "@protected": true,
+                  "@id": "unece:height",
+                  "@context": {
+                    "@protected": true,
+                    "value": {
+                      "@id": "unece:value",
+                      "@type": "xsd:double"
+                    },
+                    "upperTolerance": {
+                      "@id": "unece:upperTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "lowerTolerance": {
+                      "@id": "unece:lowerTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "unit": {
+                      "@id": "unece:unitCode",
+                      "@type": "@vocab",
+                      "@context": {
+                        "@protected": true,
+                        "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                      }
+                    }
+                  }
+                },
+                "volume": {
+                  "@protected": true,
+                  "@id": "unece:volume",
+                  "@context": {
+                    "@protected": true,
+                    "value": {
+                      "@id": "unece:value",
+                      "@type": "xsd:double"
+                    },
+                    "upperTolerance": {
+                      "@id": "unece:upperTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "lowerTolerance": {
+                      "@id": "unece:lowerTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "unit": {
+                      "@id": "unece:unitCode",
+                      "@type": "@vocab",
+                      "@context": {
+                        "@protected": true,
+                        "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "materialUsed": {
+              "@protected": true,
+              "@id": "unece:materialUsed",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                },
+                "originCountry": {
+                  "@protected": true,
+                  "@id": "unece:originCountry",
+                  "@context": {
+                    "@protected": true,
+                    "countryCode": {
+                      "@id": "unece:countryCode",
+                      "@type": "@vocab",
+                      "@context": {
+                        "@protected": true,
+                        "@vocab": "https://test.uncefact.org/vocabulary/country-id/"
+                      }
+                    },
+                    "countryName": {
+                      "@id": "unece:addressCountry",
+                      "@type": "xsd:string"
+                    }
+                  }
+                },
+                "materialType": {
+                  "@protected": true,
+                  "@id": "unece:materialType",
+                  "@context": {
+                    "@protected": true,
+                    "code": {
+                      "@id": "unece:code",
+                      "@type": "xsd:string"
+                    },
+                    "name": {
+                      "@id": "schema:name"
+                    },
+                    "definition": {
+                      "@id": "unece:definition",
+                      "@type": "xsd:string"
+                    },
+                    "idScheme": {
+                      "@id": "unece:idScheme",
+                      "@type": "@id",
+                      "@context": {
+                        "@protected": true,
+                        "name": {
+                          "@id": "schema:name"
+                        }
+                      }
+                    }
+                  }
+                },
+                "massFraction": {
+                  "@id": "unece:massFraction",
+                  "@type": "xsd:double"
+                },
+                "mass": {
+                  "@protected": true,
+                  "@id": "unece:mass",
+                  "@context": {
+                    "@protected": true,
+                    "value": {
+                      "@id": "unece:value",
+                      "@type": "xsd:double"
+                    },
+                    "upperTolerance": {
+                      "@id": "unece:upperTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "lowerTolerance": {
+                      "@id": "unece:lowerTolerance",
+                      "@type": "xsd:double"
+                    },
+                    "unit": {
+                      "@id": "unece:unitCode",
+                      "@type": "@vocab",
+                      "@context": {
+                        "@protected": true,
+                        "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                      }
+                    }
+                  }
+                },
+                "recycledMassFraction": {
+                  "@id": "unece:recycledMassFraction",
+                  "@type": "xsd:double"
+                },
+                "hazardous": {
+                  "@id": "unece:hazardous",
+                  "@type": "xsd:boolean"
+                },
+                "symbol": {
+                  "@protected": true,
+                  "@id": "unece:symbol",
+                  "@context": {
+                    "@protected": true,
+                    "name": {
+                      "@id": "schema:name"
+                    },
+                    "description": {
+                      "@id": "schema:description"
+                    },
+                    "imageData": {
+                      "@id": "unece:imageData",
+                      "@type": "xsd:string"
+                    },
+                    "mediaType": {
+                      "@id": "schema:encodingFormat"
+                    }
+                  }
+                },
+                "materialSafetyInformation": {
+                  "@protected": true,
+                  "@id": "unece:materialSafetyInformation",
+                  "@context": {
+                    "@protected": true,
+                    "linkURL": {
+                      "@id": "unece:linkURL",
+                      "@type": "xsd:anyURI"
+                    },
+                    "linkName": {
+                      "@id": "unece:linkName",
+                      "@type": "xsd:string"
+                    },
+                    "digestMultibase": {
+                      "@id": "https://w3id.org/security#digestMultibase",
+                      "@type": "https://w3id.org/security#multibase"
+                    },
+                    "mediaType": {
+                      "@id": "schema:encodingFormat"
+                    },
+                    "linkType": {
+                      "@id": "unece:linkType",
+                      "@type": "@id"
+                    }
+                  }
+                },
+                "substanceOfConcern": {
+                  "@id": "unece:substanceOfConcern",
+                  "@type": "@id",
+                  "@context": {
+                    "@protected": true,
+                    "id": "@id",
+                    "type": "@type",
+                    "name": {
+                      "@id": "schema:name"
+                    },
+                    "substanceIdentifier": {
+                      "@id": "unece:substanceIdentifier",
+                      "@type": "xsd:string"
+                    },
+                    "idScheme": {
+                      "@id": "unece:idScheme",
+                      "@type": "@id",
+                      "@context": {
+                        "@protected": true,
+                        "name": {
+                          "@id": "schema:name"
+                        }
+                      }
+                    },
+                    "regulatoryList": {
+                      "@id": "unece:regulatoryList",
+                      "@type": "@id",
+                      "@context": {
+                        "@protected": true,
+                        "code": {
+                          "@id": "unece:code",
+                          "@type": "xsd:string"
+                        },
+                        "name": {
+                          "@id": "schema:name"
+                        },
+                        "definition": {
+                          "@id": "unece:definition",
+                          "@type": "xsd:string"
+                        },
+                        "idScheme": {
+                          "@id": "unece:idScheme",
+                          "@type": "@id",
+                          "@context": {
+                            "@protected": true,
+                            "name": {
+                              "@id": "schema:name"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "concentration": {
+                      "@id": "unece:concentration",
+                      "@type": "@id",
+                      "@context": {
+                        "@protected": true,
+                        "value": {
+                          "@id": "unece:value",
+                          "@type": "xsd:double"
+                        },
+                        "unit": {
+                          "@id": "unece:unitCode",
+                          "@type": "@vocab",
+                          "@context": {
+                            "@protected": true,
+                            "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                          }
+                        }
+                      }
+                    },
+                    "substanceLocation": {
+                      "@id": "unece:substanceLocation",
+                      "@type": "xsd:string"
+                    }
+                  }
+                }
+              }
+            },
+            "packageLabel": {
+              "@protected": true,
+              "@id": "unece:packageLabel",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                },
+                "description": {
+                  "@id": "schema:description"
+                },
+                "imageData": {
+                  "@id": "unece:imageData",
+                  "@type": "xsd:string"
+                },
+                "mediaType": {
+                  "@id": "schema:encodingFormat"
+                }
+              }
+            },
+            "performanceClaim": {
+              "@id": "unece:performanceClaim",
+              "@type": "@id"
+            }
+          }
+        },
+        "productLabel": {
+          "@protected": true,
+          "@id": "unece:productLabel",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            },
+            "description": {
+              "@id": "schema:description"
+            },
+            "imageData": {
+              "@id": "unece:imageData",
+              "@type": "xsd:string"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            }
+          }
+        },
+        "performanceClaim": {
+          "@id": "unece:performanceClaim",
+          "@type": "@id"
+        },
+        "includedComponent": {
+          "@id": "unece:includedComponent",
+          "@type": "@id",
+          "@context": {
+            "@protected": true,
+            "id": "@id",
+            "type": "@type",
+            "name": {
+              "@id": "schema:name"
+            },
+            "idScheme": {
+              "@id": "unece:idScheme",
+              "@type": "@id",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                }
+              }
+            },
+            "quantity": {
+              "@id": "unece:quantity",
+              "@type": "@id",
+              "@context": {
+                "@protected": true,
+                "value": {
+                  "@id": "unece:value",
+                  "@type": "xsd:double"
+                },
+                "unit": {
+                  "@id": "unece:unitCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                  }
+                }
+              }
+            },
+            "componentPassport": {
+              "@id": "unece:componentPassport",
+              "@type": "@id",
+              "@context": {
+                "@protected": true,
+                "linkURL": {
+                  "@id": "unece:linkURL",
+                  "@type": "xsd:anyURI"
+                },
+                "linkName": {
+                  "@id": "unece:linkName"
+                },
+                "mediaType": {
+                  "@id": "schema:encodingFormat"
+                },
+                "linkType": {
+                  "@id": "unece:linkType",
+                  "@type": "@id"
+                },
+                "digestMultibase": {
+                  "@id": "https://w3id.org/security#digestMultibase",
+                  "@type": "https://w3id.org/security#multibase"
+                }
+              }
+            },
+            "sparePart": {
+              "@id": "unece:sparePart",
+              "@type": "xsd:boolean"
+            },
+            "availabilityPeriod": {
+              "@id": "unece:availabilityPeriod",
+              "@type": "@id",
+              "@context": {
+                "@protected": true,
+                "startDate": {
+                  "@id": "unece:startDate",
+                  "@type": "xsd:date"
+                },
+                "endDate": {
+                  "@id": "unece:endDate",
+                  "@type": "xsd:date"
+                },
+                "periodInformation": {
+                  "@id": "unece:periodInformation",
+                  "@type": "xsd:string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ConformityAssessment": {
+      "@protected": true,
+      "@id": "unece:Assessment",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        },
+        "assessmentCriteria": {
+          "@id": "unece:assessedAgainst",
+          "@type": "@id"
+        },
+        "assessmentDate": {
+          "@id": "unece:assessmentDate",
+          "@type": "xsd:date"
+        },
+        "assessedPeriod": {
+          "@protected": true,
+          "@id": "unece:assessedPeriod",
+          "@context": {
+            "@protected": true,
+            "startDate": {
+              "@id": "unece:startDate",
+              "@type": "xsd:date"
+            },
+            "endDate": {
+              "@id": "unece:endDate",
+              "@type": "xsd:date"
+            },
+            "periodInformation": {
+              "@id": "unece:periodInformation",
+              "@type": "xsd:string"
+            }
+          }
+        },
+        "assessedPerformance": {
+          "@protected": true,
+          "@id": "unece:assessedPerformance",
+          "@context": {
+            "@protected": true,
+            "metric": {
+              "@id": "unece:metric",
+              "@type": "@id"
+            },
+            "measure": {
+              "@protected": true,
+              "@id": "unece:measuredValue",
+              "@context": {
+                "@protected": true,
+                "value": {
+                  "@id": "unece:value",
+                  "@type": "xsd:double"
+                },
+                "upperTolerance": {
+                  "@id": "unece:upperTolerance",
+                  "@type": "xsd:double"
+                },
+                "lowerTolerance": {
+                  "@id": "unece:lowerTolerance",
+                  "@type": "xsd:double"
+                },
+                "unit": {
+                  "@id": "unece:unitCode",
+                  "@type": "@vocab",
+                  "@context": {
+                    "@protected": true,
+                    "@vocab": "https://test.uncefact.org/vocabulary/unit-of-measure/"
+                  }
+                }
+              }
+            },
+            "score": {
+              "@protected": true,
+              "@id": "unece:performanceScore",
+              "@context": {
+                "@protected": true,
+                "code": {
+                  "@id": "unece:code",
+                  "@type": "xsd:string"
+                },
+                "rank": {
+                  "@id": "unece:rank",
+                  "@type": "xsd:integer"
+                },
+                "definition": {
+                  "@id": "unece:definition",
+                  "@type": "xsd:string"
+                }
+              }
+            },
+            "determination": {
+              "@id": "unece:performanceDetermination",
+              "@type": "@vocab",
+              "@context": {
+                "@vocab": "https://test.uncefact.org/vocabulary/conformity-determination/"
+              }
+            },
+            "qualitativeFinding": {
+              "@id": "unece:qualitativeFinding",
+              "@type": "xsd:string"
+            }
+          }
+        },
+        "assessedProduct": {
+          "@protected": true,
+          "@id": "unece:assessedProduct",
+          "@context": {
+            "@protected": true,
+            "product": {
+              "@id": "unece:verifiedProduct",
+              "@type": "@id"
+            },
+            "idVerifiedByCAB": {
+              "@id": "unece:idVerifiedByCAB",
+              "@type": "xsd:boolean"
+            }
+          }
+        },
+        "assessedFacility": {
+          "@protected": true,
+          "@id": "unece:assessedFacility",
+          "@context": {
+            "@protected": true,
+            "facility": {
+              "@id": "unece:verifiedFacility",
+              "@type": "@id"
+            },
+            "idVerifiedByCAB": {
+              "@id": "unece:idVerifiedByCAB",
+              "@type": "xsd:boolean"
+            }
+          }
+        },
+        "assessedOrganisation": {
+          "@id": "unece:assessedOrganisation",
+          "@type": "@id"
+        },
+        "specifiedCondition": {
+          "@id": "unece:specifiedCondition",
+          "@type": "xsd:string"
+        },
+        "evidence": {
+          "@protected": true,
+          "@id": "unece:evidence",
+          "@context": {
+            "@protected": true,
+            "linkURL": {
+              "@id": "unece:linkURL",
+              "@type": "xsd:anyURI"
+            },
+            "linkName": {
+              "@id": "unece:linkName",
+              "@type": "xsd:string"
+            },
+            "digestMultibase": {
+              "@id": "https://w3id.org/security#digestMultibase",
+              "@type": "https://w3id.org/security#multibase"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            },
+            "linkType": {
+              "@id": "unece:linkType",
+              "@type": "@id"
+            }
+          }
+        },
+        "chainOfCustodyMethod": {
+          "@id": "unece:chainOfCustodyMethod",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/chain-of-custody-method/"
+          }
+        },
+        "isPartOf": {
+          "@id": "dcterms:isPartOf",
+          "@type": "@id"
+        }
+      }
+    },
+    "AttestationCoverage": {
+      "@protected": true,
+      "@id": "unece:AttestationCoverage"
+    },
+    "ConformityAttestation": {
+      "@protected": true,
+      "@id": "unece:Attestation",
+      "@context": {
+        "@protected": true,
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        },
+        "assessorLevel": {
+          "@id": "unece:assessorLevel",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/assessor-level/"
+          }
+        },
+        "assessmentLevel": {
+          "@id": "unece:assessmentLevel",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/assessment-level/"
+          }
+        },
+        "evidenceSelection": {
+          "@id": "unece:evidenceSelection",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/evidence-selection/"
+          }
+        },
+        "attestationType": {
+          "@id": "unece:attestationType",
+          "@type": "@vocab",
+          "@context": {
+            "@protected": true,
+            "@vocab": "https://test.uncefact.org/vocabulary/attestation-type/"
+          }
+        },
+        "issuedToParty": {
+          "@id": "unece:issuedToParty",
+          "@type": "@id"
+        },
+        "authorityEndorsement": {
+          "@protected": true,
+          "@id": "unece:authorisation",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            },
+            "trustmark": {
+              "@protected": true,
+              "@id": "unece:trustmark",
+              "@context": {
+                "@protected": true,
+                "name": {
+                  "@id": "schema:name"
+                },
+                "description": {
+                  "@id": "schema:description"
+                },
+                "imageData": {
+                  "@id": "unece:imageData",
+                  "@type": "xsd:string"
+                },
+                "mediaType": {
+                  "@id": "schema:encodingFormat"
+                }
+              }
+            },
+            "endorsementType": {
+              "@id": "unece:endorsementType",
+              "@type": "@vocab",
+              "@context": {
+                "@protected": true,
+                "@vocab": "https://test.uncefact.org/vocabulary/endorsement-type/"
+              }
+            },
+            "grantingAuthority": {
+              "@id": "unece:grantingAuthority",
+              "@type": "@id"
+            },
+            "authorityEvidence": {
+              "@protected": true,
+              "@id": "unece:authorityEvidence",
+              "@context": {
+                "@protected": true,
+                "linkURL": {
+                  "@id": "unece:linkURL",
+                  "@type": "xsd:anyURI"
+                },
+                "linkName": {
+                  "@id": "unece:linkName",
+                  "@type": "xsd:string"
+                },
+                "digestMultibase": {
+                  "@id": "https://w3id.org/security#digestMultibase",
+                  "@type": "https://w3id.org/security#multibase"
+                },
+                "mediaType": {
+                  "@id": "schema:encodingFormat"
+                },
+                "linkType": {
+                  "@id": "unece:linkType",
+                  "@type": "@id"
+                }
+              }
+            }
+          }
+        },
+        "licensedByScheme": {
+          "@id": "unece:licensedByScheme",
+          "@type": "@id"
+        },
+        "schemeDeclaration": {
+          "@id": "unece:schemeDeclaration",
+          "@type": "@id"
+        },
+        "coverage": {
+          "@protected": true,
+          "@id": "unece:coverage",
+          "@type": "@id",
+          "@container": "@set",
+          "@context": {
+            "@protected": true,
+            "id": "@id",
+            "type": "@type",
+            "coverageType": {
+              "@id": "unece:attestationCoverageType",
+              "@type": "@vocab",
+              "@context": {
+                "@vocab": "https://test.uncefact.org/vocabulary/attestation-coverage-type/"
+              }
+            },
+            "name": {
+              "@id": "schema:name"
+            }
+          }
+        },
+        "conformityCertificate": {
+          "@protected": true,
+          "@id": "unece:conformityCertificate",
+          "@context": {
+            "@protected": true,
+            "linkURL": {
+              "@id": "unece:linkURL",
+              "@type": "xsd:anyURI"
+            },
+            "linkName": {
+              "@id": "unece:linkName",
+              "@type": "xsd:string"
+            },
+            "digestMultibase": {
+              "@id": "https://w3id.org/security#digestMultibase",
+              "@type": "https://w3id.org/security#multibase"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            },
+            "linkType": {
+              "@id": "unece:linkType",
+              "@type": "@id"
+            }
+          }
+        },
+        "auditableEvidence": {
+          "@protected": true,
+          "@id": "unece:evidence",
+          "@context": {
+            "@protected": true,
+            "linkURL": {
+              "@id": "unece:linkURL",
+              "@type": "xsd:anyURI"
+            },
+            "linkName": {
+              "@id": "unece:linkName",
+              "@type": "xsd:string"
+            },
+            "digestMultibase": {
+              "@id": "https://w3id.org/security#digestMultibase",
+              "@type": "https://w3id.org/security#multibase"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            },
+            "linkType": {
+              "@id": "unece:linkType",
+              "@type": "@id"
+            }
+          }
+        },
+        "trustmark": {
+          "@protected": true,
+          "@id": "unece:trustmark",
+          "@context": {
+            "@protected": true,
+            "name": {
+              "@id": "schema:name"
+            },
+            "description": {
+              "@id": "schema:description"
+            },
+            "imageData": {
+              "@id": "unece:imageData",
+              "@type": "xsd:string"
+            },
+            "mediaType": {
+              "@id": "schema:encodingFormat"
+            }
+          }
+        },
+        "conformityAssessment": {
+          "@id": "unece:includesAssessment",
+          "@type": "@id"
+        }
+      }
+    },
+    "RegisteredIdentity": {
+      "@protected": true,
+      "@id": "unece:RegisteredIdentity",
+      "@context": {
+        "@protected": true,
+        "registeredId": {
+          "@id": "unece:registeredId",
+          "@type": "xsd:string"
+        },
+        "registeredName": {
+          "@id": "unece:registeredName",
+          "@type": "xsd:string"
+        },
+        "registeredDate": {
+          "@id": "unece:registeredDate",
+          "@type": "xsd:date"
+        },
+        "register": {
+          "@id": "unece:register",
+          "@type": "@id",
+          "@context": {
+            "@protected": true,
+            "id": "@id",
+            "type": "@type",
+            "name": {
+              "@id": "schema:name"
+            },
+            "registerType": {
+              "@id": "unece:registerType",
+              "@type": "@vocab",
+              "@context": {
+                "@protected": true,
+                "@vocab": "https://test.uncefact.org/vocabulary/registry-type/"
+              }
+            }
+          }
+        },
+        "controlType": {
+          "@id": "unece:controlType",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://test.uncefact.org/vocabulary/control-type/"
+          }
+        },
+        "recognitionScope": {
+          "@id": "unece:recognitionScope",
+          "@type": "@id"
+        },
+        "recognizedIn": {
+          "@id": "unece:recognizedIn",
+          "@type": "@id",
+          "@context": {
+            "@protected": true,
+            "id": "@id",
+            "type": "@type"
+          }
+        },
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        },
+        "url": {
+          "@id": "schema:url",
+          "@type": "@id"
+        },
+        "digestMultibase": {
+          "@id": "https://w3id.org/security#digestMultibase",
+          "@type": "https://w3id.org/security#multibase"
+        },
+        "id": "@id",
+        "type": "@type",
+        "geoBoundary": {
+          "@protected": true,
+          "@id": "unece:geoBoundary",
+          "@context": {
+            "@protected": true,
+            "latitude": {
+              "@id": "unece:latitude",
+              "@type": "xsd:double"
+            },
+            "longitude": {
+              "@id": "unece:longitude",
+              "@type": "xsd:double"
+            }
+          }
+        }
+      }
+    },
+    "unece": "https://test.uncefact.org/vocabulary/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "org": "http://www.w3.org/ns/org#",
+    "vcre": "https://www.w3.org/TR/vc-recognized-entities-1.0/#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "DigitalCorporateRecord": {
+      "@protected": true,
+      "@id": "https://untp.unece.org/docs/specification/corporate-record",
+      "@context": {
+        "@protected": true
+      }
+    },
+    "RecognizedEntity": {
+      "@protected": true,
+      "@id": "vcre:recognizedentity",
+      "@context": {
+        "@protected": true,
+        "id": "@id",
+        "type": "@type",
+        "name": {
+          "@id": "schema:name"
+        },
+        "description": {
+          "@id": "schema:description"
+        },
+        "url": {
+          "@id": "schema:url",
+          "@type": "@id"
+        },
+        "sameAs": {
+          "@id": "schema:sameAs",
+          "@type": "@id"
+        },
+        "registration": {
+          "@id": "vcre:registration",
+          "@type": "@id"
+        },
+        "recognizedIn": {
+          "@id": "unece:recognizedIn",
+          "@type": "@id",
+          "@context": {
+            "@protected": true,
+            "id": "@id",
+            "type": "@type"
+          }
+        },
+        "alsoKnownAs": {
+          "@id": "unece:alsoKnownAs",
+          "@type": "@id",
+          "@context": {
+            "@protected": true,
+            "id": "@id",
+            "name": {
+              "@id": "schema:name"
+            }
+          }
+        }
+      }
+    },
+    "RecognizedEntityCredential": {
+      "@protected": true,
+      "@id": "vcre:recognizedentitycredential"
+    },
+    "ExternalEntityList": {
+      "@protected": true,
+      "@id": "unece:ExternalEntityList"
+    },
+    "RecognitionScope": {
+      "@protected": true,
+      "@id": "unece:RecognitionScope",
+      "@context": {
+        "@protected": true,
+        "id": "@id",
+        "type": "@type",
+        "name": {
+          "@id": "schema:name"
+        }
+      }
+    },
+    "Classification": {
+      "@protected": true,
+      "@id": "unece:Classification"
+    },
+    "SubstanceOfConcern": {
+      "@protected": true,
+      "@id": "unece:SubstanceOfConcern"
+    },
+    "Component": {
+      "@protected": true,
+      "@id": "unece:Component"
+    },
+    "SchemeDeclaration": {
+      "@protected": true,
+      "@id": "unece:SchemeDeclaration"
+    },
+    "ProcessDeclaration": {
+      "@protected": true,
+      "@id": "unece:ProcessDeclaration"
+    },
+    "Register": {
+      "@protected": true,
+      "@id": "unece:Register"
+    }
+  }
+}
