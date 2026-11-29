@@ -109,7 +109,7 @@ const result = await renderer.renderCredential(params, context);
 
 The renderer expands each credential as JSON-LD, which loads every remote `@context` the credential lists. By default it serves the W3C credential contexts, the ODRL context and the VCkit render method contexts from its own bundle, and fetches any other context over the network.
 
-Pass `documentLoader` to load contexts yourself, for example from copies your application bundles. The renderer then calls your loader for every context and does not fetch any context itself. If your loader rejects, `renderCredential` rejects.
+Pass `documentLoader` to load contexts yourself, for example from copies your application bundles. The renderer then calls your loader for every context and does not fetch any context itself. If your loader rejects, `renderCredential` rejects with the JSON-LD processor's error, and your loader's own error is on its `details.cause`.
 
 To keep the built-in behaviour for contexts you do not hold, call `defaultDocumentLoader` from your loader:
 
@@ -117,12 +117,12 @@ To keep the built-in behaviour for contexts you do not hold, call `defaultDocume
 import { type DocumentLoader, Renderer, WebRenderingTemplate2022, defaultDocumentLoader } from '@uncefact/vckit-renderer';
 import untpContext from './untp-context.json';
 
-const bundledContexts: Record<string, object> = {
-  'https://vocabulary.uncefact.org/untp/0.8.0/context/': untpContext,
-};
+const bundledContexts = new Map<string, object>([
+  ['https://vocabulary.uncefact.org/untp/0.8.0/context/', untpContext],
+]);
 
 const documentLoader: DocumentLoader = async (url) => {
-  const document = bundledContexts[url];
+  const document = bundledContexts.get(url);
   if (document) {
     return { contextUrl: null, documentUrl: url, document };
   }
