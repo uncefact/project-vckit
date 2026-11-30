@@ -522,39 +522,74 @@ describe('Renderer', () => {
       });
     };
 
+    // The built-in loader fetches through jsonld's XMLHttpRequest loader when
+    // jsonld has registered one (in a browser) and through its Node loader
+    // otherwise. The setup above registers both factories, so the Node case
+    // removes the XMLHttpRequest one. Returns the factory the case expects.
+    const selectPlatform = (platform: 'browser' | 'Node') => {
+      if (platform === 'Node') {
+        loaders.xhr = undefined;
+        return nodeLoaderFactory;
+      }
+      return xhrLoaderFactory;
+    };
+
     // Protects: a renderer built without a loader serves its bundled
     // contexts from the bundle and fetches only the context it does not
-    // bundle.
-    it('uses the built-in loader when none is supplied', async () => {
-      serveUnbundledContextFromNetwork();
-      const credential = {
-        ...universityDegreeCredential,
-        '@context': [
-          ...universityDegreeCredential['@context'],
-          UNBUNDLED_CONTEXT,
-        ],
-      };
+    // bundle, in a browser and under Node.
+    it.each(['browser', 'Node'] as const)(
+      'uses the built-in loader when none is supplied (%s)',
+      async (platform) => {
+        const platformLoaderFactory = selectPlatform(platform);
+        serveUnbundledContextFromNetwork();
+        const credential = {
+          ...universityDegreeCredential,
+          '@context': [
+            ...universityDegreeCredential['@context'],
+            UNBUNDLED_CONTEXT,
+          ],
+        };
 
-      const result = await rendererMockProvider.renderCredential(
-        { credential },
-        {} as IRendererContext,
-      );
+        const result = await rendererMockProvider.renderCredential(
+          { credential },
+          {} as IRendererContext,
+        );
 
-      expect(result.documents).toHaveLength(1);
-      expect(networkLoader.mock.calls).toEqual([[UNBUNDLED_CONTEXT]]);
-      expect(fetchSpy).not.toHaveBeenCalled();
-    });
+        expect(result.documents).toHaveLength(1);
+        expect(platformLoaderFactory).toHaveBeenCalled();
+        expect(networkLoader.mock.calls).toEqual([[UNBUNDLED_CONTEXT]]);
+        expect(fetchSpy).not.toHaveBeenCalled();
+      },
+    );
 
     // Protects: a caller whose loader ends with the exported built-in loader
-    // still gets the contexts it does not hold from the network.
-    it('exports the built-in loader, which fetches contexts it does not bundle', async () => {
-      serveUnbundledContextFromNetwork();
+    // still gets the contexts it does not hold from the network, in a
+    // browser and under Node.
+    it.each(['browser', 'Node'] as const)(
+      'exports the built-in loader, which fetches contexts it does not bundle (%s)',
+      async (platform) => {
+        const platformLoaderFactory = selectPlatform(platform);
+        serveUnbundledContextFromNetwork();
 
-      await expect(defaultDocumentLoader(UNBUNDLED_CONTEXT)).resolves.toEqual(
-        unbundledContextDocument,
-      );
-      expect(networkLoader.mock.calls).toEqual([[UNBUNDLED_CONTEXT]]);
-      expect(fetchSpy).not.toHaveBeenCalled();
+        await expect(defaultDocumentLoader(UNBUNDLED_CONTEXT)).resolves.toEqual(
+          unbundledContextDocument,
+        );
+        expect(platformLoaderFactory).toHaveBeenCalled();
+        expect(networkLoader.mock.calls).toEqual([[UNBUNDLED_CONTEXT]]);
+        expect(fetchSpy).not.toHaveBeenCalled();
+      },
+    );
+
+    // Protects: a caller wrapping the exported built-in loader gets a
+    // bundled context back with its own address as the document URL, which
+    // jsonld uses as the base for relative references inside it.
+    it('exports the built-in loader, which serves bundled contexts', async () => {
+      await expect(defaultDocumentLoader(W3C_CREDENTIALS_V2)).resolves.toEqual({
+        contextUrl: null,
+        documentUrl: W3C_CREDENTIALS_V2,
+        document: credentialsV2Context,
+      });
+      expectNoNetworkAttempt();
     });
   });
 });

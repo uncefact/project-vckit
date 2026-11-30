@@ -30,14 +30,24 @@ export interface RemoteDocument {
   contextUrl?: string | null;
   /** The final URL of the loaded document, after any redirects. */
   documentUrl: string;
-  /** The parsed JSON-LD document. */
+  /**
+   * The context document as loaded. For an address the renderer does not
+   * bundle, the built-in loader returns it parsed under Node and as JSON
+   * text in a browser. A loader of your own should return the whole context
+   * file, including its top-level `@context`.
+   */
   document: any;
 }
 
 /**
- * Loads the JSON-LD document at a URL. The renderer calls it for every
- * remote `@context` it meets while expanding a credential, and a rejection
- * fails the render.
+ * Loads the JSON-LD document at a URL. A renderer given a loader loads
+ * contexts through it and does not fetch any itself, and a rejection fails
+ * the render.
+ *
+ * The JSON-LD library may reuse a context it has already processed. Within
+ * one process or page, an address a loader marked with `tag: 'static'`, or
+ * one reached through `@import` in a context already processed, may not be
+ * asked for again, including by another Renderer with a different loader.
  * @public
  */
 export type DocumentLoader = (url: string) => Promise<RemoteDocument>;
@@ -64,9 +74,11 @@ export class Renderer implements IAgentPlugin {
   private documentLoader: DocumentLoader;
 
   /**
-   * @param options.documentLoader - Replaces the built-in loader for every
-   * context the renderer loads. To keep the built-in behaviour as a fallback,
-   * wrap {@link defaultDocumentLoader}.
+   * @param options - The providers, the default provider and an optional
+   * `documentLoader`. A `documentLoader` replaces the built-in loader: the
+   * renderer loads contexts through it and does not fetch any itself, within
+   * the reuse limit described on {@link DocumentLoader}. To keep the built-in
+   * behaviour as a fallback, wrap {@link defaultDocumentLoader}.
    */
   constructor(options: {
     providers?: Record<string, IRendererProvider>;
