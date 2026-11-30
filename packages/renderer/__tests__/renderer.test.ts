@@ -1,4 +1,7 @@
+import { jest } from '@jest/globals';
+import jsonld from '@digitalcredentials/jsonld';
 import { Renderer } from '../src/renderer';
+import { defaultDocumentLoader, DocumentLoader } from '../src/index';
 import { WebRenderingTemplate2022 } from '../src/providers/web-rendering-template-2022';
 import { RenderTemplate2024 } from '../src/providers/render-template-2024';
 import {
@@ -8,9 +11,11 @@ import {
   IRenderResult,
   RenderDocument,
   IRenderedResult,
+  UnsignedCredential,
 } from '@uncefact/vckit-core-types';
 import universityDegreeCredential from '../fixtures/university-degree-credential.json';
 import universityDegreeCredentialTemplate2024 from '../fixtures/univerisity-degree-credential-template-2024.json';
+import credentialsV2Context from '../src/contexts/www.w3.org_ns_credentials_v2.json';
 
 describe('Renderer', () => {
   // Mock renderer provider
@@ -364,5 +369,227 @@ describe('Renderer', () => {
         type: 'WebRenderingTemplate2022',
       },
     ]);
+  });
+
+  describe('with a caller-supplied document loader', () => {
+    const W3C_CREDENTIALS_V2 = 'https://www.w3.org/ns/credentials/v2';
+    const UNTP_CONTEXT_0_8_0 =
+      'https://vocabulary.uncefact.org/untp/0.8.0/context/';
+
+    // The core-types credential type follows the VC Data Model 1.1 and
+    // requires issuanceDate, which this VC Data Model 2.0 credential does
+    // not carry.
+    const productPassport = {
+      '@context': [W3C_CREDENTIALS_V2, UNTP_CONTEXT_0_8_0],
+      id: 'urn:uuid:5b1f2c9e-7c1d-4b8e-9f43-1a2b3c4d5e6f',
+      type: ['VerifiableCredential', 'DigitalProductPassport'],
+      issuer: 'did:web:issuer.example.com',
+      validFrom: '2026-01-01T00:00:00Z',
+      credentialSubject: {
+        id: 'https://id.example.com/product/12345',
+        type: ['Product'],
+        name: 'Example traction battery',
+      },
+      renderMethod: [{ type: 'RenderTemplate2024', template: 'unused' }],
+    } as unknown as UnsignedCredential;
+
+    // A stand-in served at the UNTP 0.8.0 context address. It defines only
+    // the terms this credential uses beyond the W3C context, at example
+    // IRIs, so it is not the published context.
+    const untpContextStandIn = {
+      '@context': {
+        DigitalProductPassport:
+          'https://vocabulary.example.com/untp#DigitalProductPassport',
+        Product: 'https://vocabulary.example.com/untp#Product',
+        RenderTemplate2024:
+          'https://vocabulary.example.com/untp#RenderTemplate2024',
+        template: 'https://vocabulary.example.com/untp#template',
+      },
+    };
+
+    const servedContexts: Record<string, unknown> = {
+      [W3C_CREDENTIALS_V2]: credentialsV2Context,
+      [UNTP_CONTEXT_0_8_0]: untpContextStandIn,
+    };
+
+    const networkBlocked = () => {
+      throw new Error('network access is blocked in this test');
+    };
+    // jsonld's documentLoaders.node and documentLoaders.xhr are factories;
+    // the built-in loader creates one on every call.
+    const loaders = jsonld.documentLoaders;
+    const originalLoaders = { node: loaders.node, xhr: loaders.xhr };
+    const originalFetch = global.fetch;
+    let networkLoader: jest.Mock;
+    let nodeLoaderFactory: jest.Mock;
+    let xhrLoaderFactory: jest.Mock;
+    let fetchSpy: jest.Mock;
+
+    beforeEach(() => {
+      networkLoader = jest.fn(networkBlocked);
+      nodeLoaderFactory = jest.fn(() => networkLoader);
+      xhrLoaderFactory = jest.fn(() => networkLoader);
+      fetchSpy = jest.fn(networkBlocked);
+      loaders.node = nodeLoaderFactory;
+      loaders.xhr = xhrLoaderFactory;
+      global.fetch = fetchSpy as unknown as typeof fetch;
+    });
+
+    afterEach(() => {
+      loaders.node = originalLoaders.node;
+      loaders.xhr = originalLoaders.xhr;
+      global.fetch = originalFetch;
+    });
+
+    const expectNoNetworkAttempt = () => {
+      expect(networkLoader).not.toHaveBeenCalled();
+      expect(fetchSpy).not.toHaveBeenCalled();
+    };
+
+    // Protects: a caller holding bundled contexts can render a credential
+    // whose context host refuses the context. The loader's call list shows
+    // the renderer asked the supplied loader for both contexts, and the
+    // network stubs show it made no network attempt.
+    it('renders with contexts served only by the supplied loader', async () => {
+      const documentLoader = jest.fn<DocumentLoader>(async (url) => {
+        if (!(url in servedContexts)) {
+          throw new Error(`unexpected context ${url}`);
+        }
+        return {
+          contextUrl: null,
+          documentUrl: url,
+          document: servedContexts[url],
+        };
+      });
+      const rendererWithLoader = new Renderer({
+        providers: { WebRenderingTemplate2022: MockWebRenderingTemplate2022 },
+        defaultProvider: 'WebRenderingTemplate2022',
+        documentLoader,
+      });
+
+      const result = await rendererWithLoader.renderCredential(
+        { credential: productPassport },
+        {} as IRendererContext,
+      );
+
+      expect(result.documents).toHaveLength(1);
+      expect(documentLoader.mock.calls.map(([url]) => url).sort()).toEqual(
+        [UNTP_CONTEXT_0_8_0, W3C_CREDENTIALS_V2].sort(),
+      );
+      expectNoNetworkAttempt();
+    });
+
+    // Protects: a caller sees a context failure as a failed render, and the
+    // renderer does not retry the context through the network behind the
+    // caller's back.
+    it('rejects when the supplied loader rejects, without a network attempt', async () => {
+      const loaderError = new Error('context host refused the request');
+      const documentLoader = jest.fn<DocumentLoader>(async () => {
+        throw loaderError;
+      });
+      const rendererWithLoader = new Renderer({
+        providers: { WebRenderingTemplate2022: MockWebRenderingTemplate2022 },
+        defaultProvider: 'WebRenderingTemplate2022',
+        documentLoader,
+      });
+
+      await expect(
+        rendererWithLoader.renderCredential(
+          { credential: productPassport },
+          {} as IRendererContext,
+        ),
+      ).rejects.toMatchObject({ details: { cause: loaderError } });
+      expect(documentLoader).toHaveBeenCalled();
+      expectNoNetworkAttempt();
+    });
+
+    const UNBUNDLED_CONTEXT = 'https://contexts.example.com/extension/v1';
+    const unbundledContextDocument = {
+      contextUrl: null,
+      documentUrl: UNBUNDLED_CONTEXT,
+      document: {
+        '@context': {
+          extensionNote: 'https://contexts.example.com/vocab#extensionNote',
+        },
+      },
+    };
+    const serveUnbundledContextFromNetwork = () => {
+      networkLoader.mockImplementation(async (url) => {
+        if (url !== UNBUNDLED_CONTEXT) {
+          networkBlocked();
+        }
+        return unbundledContextDocument;
+      });
+    };
+
+    // The built-in loader fetches through jsonld's XMLHttpRequest loader when
+    // jsonld has registered one (in a browser) and through its Node loader
+    // otherwise. The setup above registers both factories, so the Node case
+    // removes the XMLHttpRequest one. Returns the factory the case expects.
+    const selectPlatform = (platform: 'browser' | 'Node') => {
+      if (platform === 'Node') {
+        loaders.xhr = undefined;
+        return nodeLoaderFactory;
+      }
+      return xhrLoaderFactory;
+    };
+
+    // Protects: a renderer built without a loader serves its bundled
+    // contexts from the bundle and fetches only the context it does not
+    // bundle, in a browser and under Node.
+    it.each(['browser', 'Node'] as const)(
+      'uses the built-in loader when none is supplied (%s)',
+      async (platform) => {
+        const platformLoaderFactory = selectPlatform(platform);
+        serveUnbundledContextFromNetwork();
+        const credential = {
+          ...universityDegreeCredential,
+          '@context': [
+            ...universityDegreeCredential['@context'],
+            UNBUNDLED_CONTEXT,
+          ],
+        };
+
+        const result = await rendererMockProvider.renderCredential(
+          { credential },
+          {} as IRendererContext,
+        );
+
+        expect(result.documents).toHaveLength(1);
+        expect(platformLoaderFactory).toHaveBeenCalled();
+        expect(networkLoader.mock.calls).toEqual([[UNBUNDLED_CONTEXT]]);
+        expect(fetchSpy).not.toHaveBeenCalled();
+      },
+    );
+
+    // Protects: a caller whose loader ends with the exported built-in loader
+    // still gets the contexts it does not hold from the network, in a
+    // browser and under Node.
+    it.each(['browser', 'Node'] as const)(
+      'exports the built-in loader, which fetches contexts it does not bundle (%s)',
+      async (platform) => {
+        const platformLoaderFactory = selectPlatform(platform);
+        serveUnbundledContextFromNetwork();
+
+        await expect(defaultDocumentLoader(UNBUNDLED_CONTEXT)).resolves.toEqual(
+          unbundledContextDocument,
+        );
+        expect(platformLoaderFactory).toHaveBeenCalled();
+        expect(networkLoader.mock.calls).toEqual([[UNBUNDLED_CONTEXT]]);
+        expect(fetchSpy).not.toHaveBeenCalled();
+      },
+    );
+
+    // Protects: a caller wrapping the exported built-in loader gets a
+    // bundled context back with its own address as the document URL, which
+    // jsonld uses as the base for relative references inside it.
+    it('exports the built-in loader, which serves bundled contexts', async () => {
+      await expect(defaultDocumentLoader(W3C_CREDENTIALS_V2)).resolves.toEqual({
+        contextUrl: null,
+        documentUrl: W3C_CREDENTIALS_V2,
+        document: credentialsV2Context,
+      });
+      expectNoNetworkAttempt();
+    });
   });
 });

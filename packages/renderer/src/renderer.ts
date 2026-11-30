@@ -22,6 +22,37 @@ export const TEMPLATE_IRI = 'https://w3id.org/vc/render-method#template'; // See
 export const URL_IRI = 'https://w3id.org/vc/render-method#url'; // See issue https://github.com/uncefact/spec-untp/issues/334
 
 /**
+ * A JSON-LD document returned by a {@link DocumentLoader}.
+ * @public
+ */
+export interface RemoteDocument {
+  /** The URL of a context linked through an HTTP `Link` header, if any. */
+  contextUrl?: string | null;
+  /** The final URL of the loaded document, after any redirects. */
+  documentUrl: string;
+  /**
+   * The context document as loaded. For an address the renderer does not
+   * bundle, the built-in loader returns it parsed under Node and as JSON
+   * text in a browser. A loader of your own should return the whole context
+   * file, including its top-level `@context`.
+   */
+  document: any;
+}
+
+/**
+ * Loads the JSON-LD document at a URL. A renderer given a loader loads
+ * contexts through it and does not fetch any itself, and a rejection fails
+ * the render.
+ *
+ * The JSON-LD library may reuse a context it has already processed. Within
+ * one process or page, an address a loader marked with `tag: 'static'`, or
+ * one reached through `@import` in a context already processed, may not be
+ * asked for again, including by another Renderer with a different loader.
+ * @public
+ */
+export type DocumentLoader = (url: string) => Promise<RemoteDocument>;
+
+/**
  * Renderer class responsible for rendering verifiable credentials using specified render methods.
  * @public
  */
@@ -40,13 +71,23 @@ export class Renderer implements IAgentPlugin {
 
   private providers: Record<string, IRendererProvider>;
   private defaultProvider: string | undefined;
+  private documentLoader: DocumentLoader;
 
+  /**
+   * @param options - The providers, the default provider and an optional
+   * `documentLoader`. A `documentLoader` replaces the built-in loader: the
+   * renderer loads contexts through it and does not fetch any itself, within
+   * the reuse limit described on {@link DocumentLoader}. To keep the built-in
+   * behaviour as a fallback, wrap {@link defaultDocumentLoader}.
+   */
   constructor(options: {
     providers?: Record<string, IRendererProvider>;
     defaultProvider?: string;
+    documentLoader?: DocumentLoader;
   }) {
     this.providers = options.providers || {};
     this.defaultProvider = options.defaultProvider;
+    this.documentLoader = options.documentLoader ?? defaultDocumentLoader;
 
     // Bind the renderCredential method to the instance of Renderer.
     this.methods = {
@@ -92,7 +133,10 @@ export class Renderer implements IAgentPlugin {
         };
       }
 
-      const [expandedDocument] = await expandVerifiableCredential(credential);
+      const [expandedDocument] = await expandVerifiableCredential(
+        credential,
+        this.documentLoader,
+      );
 
       if (!expandedDocument) {
         throw new Error('Error expanding the verifiable credential');
@@ -135,15 +179,17 @@ export class Renderer implements IAgentPlugin {
 /**
  * Expands a verifiable credential.
  * @param credential - The verifiable credential or unsigned credential.
+ * @param documentLoader - Loads every remote context the credential lists.
  * @returns The expanded document.
  */
 function expandVerifiableCredential(
   credential: VerifiableCredential | UnsignedCredential,
+  documentLoader: DocumentLoader,
 ) {
   // base: null is used to prevent jsonld from resolving relative URLs.
   return jsonld.expand(credential, {
     base: null,
-    documentLoader: documentLoader,
+    documentLoader,
   });
 }
 
@@ -191,12 +237,17 @@ function convertToBase64(content: string): string {
 }
 
 /**
- * Custom document loader to handle default contexts.
+ * The renderer's built-in document loader. It serves the contexts in
+ * {@link RenderDefaultContexts} from the bundle and fetches any other URL
+ * with the jsonld XMLHttpRequest loader in a browser or its Node loader
+ * otherwise, both of which follow a context linked by an HTTP `Link` header.
  * @param url - The URL of the document.
- * @param options - The options for the document loader.
  * @returns The document.
+ * @public
  */
-function documentLoader(url: string, options: any) {
+export async function defaultDocumentLoader(
+  url: string,
+): Promise<RemoteDocument> {
   const documentLoaderFn = jsonld.documentLoaders?.xhr
     ? jsonld.documentLoaders.xhr()
     : jsonld.documentLoaders.node();

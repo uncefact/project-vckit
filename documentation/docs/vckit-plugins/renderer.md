@@ -105,6 +105,39 @@ const result = await renderer.renderCredential(params, context);
 // The result will be the encoded base64 of the rendered HTML string.
 ```
 
+#### Supplying a document loader
+
+The renderer expands each credential as JSON-LD, which loads every remote `@context` the credential lists. By default it serves the W3C credential contexts, the ODRL context and the VCkit render method contexts from its own bundle, and fetches any other context over the network.
+
+Pass `documentLoader` to load contexts yourself, for example from copies your application bundles. The renderer then loads contexts through your loader and does not fetch any itself. The JSON-LD library may reuse a context it has already processed. Within one process or page, an address a loader marked with `tag: 'static'`, or one reached through `@import` in a context already processed, may not be asked for again, including by another `Renderer` with a different loader.
+
+The renderer puts no time limit on your loader, so a loader that never settles leaves the render pending. If your loader rejects, `renderCredential` rejects with the JSON-LD processor's error. When the failing context is one the credential lists, your loader's own error is on its `details.cause`.
+
+To keep the built-in behaviour for contexts you do not hold, call `defaultDocumentLoader` from your loader:
+
+```typescript
+import { type DocumentLoader, Renderer, WebRenderingTemplate2022, defaultDocumentLoader } from '@uncefact/vckit-renderer';
+import untpContext from './untp-context.json' with { type: 'json' };
+
+const bundledContexts = new Map<string, object>([['https://vocabulary.uncefact.org/untp/0.8.0/context/', untpContext]]);
+
+const documentLoader: DocumentLoader = async (url) => {
+  const document = bundledContexts.get(url);
+  if (document) {
+    return { contextUrl: null, documentUrl: url, document };
+  }
+  return defaultDocumentLoader(url);
+};
+
+const renderer = new Renderer({
+  providers: {
+    WebRenderingTemplate2022: new WebRenderingTemplate2022(),
+  },
+  defaultProvider: 'WebRenderingTemplate2022',
+  documentLoader,
+});
+```
+
 ### With VCkit
 
 Using the VCkit CLI or API
